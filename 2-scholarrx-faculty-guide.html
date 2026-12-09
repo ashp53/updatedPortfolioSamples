@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrating ScholarRx into Medical Education: Faculty Guide</title>
+</head>
+<body style="margin:0;background:#f5f7fa;">
+<div class="lc-course">
+<style>
+/* ==========================================================
+   LMS Course Stylesheet (shared by all three courses)
+   Every rule is scoped under .lc-course so it will not clash
+   with your LMS theme. Change the brand colours here.
+   ========================================================== */
+.lc-course {
+  --lc-primary: #0f4c5c;      /* deep teal: headers, links */
+  --lc-primary-2: #1b7a8c;    /* lighter teal */
+  --lc-accent: #e36414;       /* orange: highlights, CTAs */
+  --lc-ink: #1f2933;
+  --lc-muted: #52606d;
+  --lc-bg: #f5f7fa;
+  --lc-card: #ffffff;
+  --lc-line: #d9e2ec;
+  --lc-good: #1e7d4f;
+  --lc-good-bg: #e6f4ec;
+  --lc-bad: #b42318;
+  --lc-bad-bg: #fdecea;
+  --lc-radius: 12px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--lc-ink);
+  background: var(--lc-bg);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 0 48px;
+}
+.lc-course *, .lc-course *::before, .lc-course *::after { box-sizing: border-box; }
+.lc-course h1, .lc-course h2, .lc-course h3, .lc-course h4 { line-height: 1.25; color: var(--lc-primary); margin: 0 0 .5em; }
+.lc-course h2 { font-size: 1.6rem; }
+.lc-course h3 { font-size: 1.2rem; }
+.lc-course p { margin: 0 0 1em; }
+.lc-course a { color: var(--lc-primary-2); }
+.lc-course a:focus-visible, .lc-course summary:focus-visible, .lc-course label:focus-within {
+  outline: 3px solid var(--lc-accent); outline-offset: 2px;
+}
+.lc-course ul, .lc-course ol { padding-left: 1.3em; margin: 0 0 1em; }
+.lc-course li { margin-bottom: .35em; }
+
+/* ---------- Hero / title ---------- */
+.lc-hero {
+  position: relative;
+  color: #fff;
+  padding: 56px 40px 44px;
+  border-radius: 0 0 var(--lc-radius) var(--lc-radius);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,.14) 0 120px, transparent 121px),
+    radial-gradient(circle at 95% 90%, rgba(255,255,255,.08) 0 180px, transparent 181px),
+    linear-gradient(135deg, var(--lc-primary) 0%, var(--lc-primary-2) 100%);
+  overflow: hidden;
+}
+.lc-hero h1 { color: #fff; font-size: 2.2rem; max-width: 720px; }
+.lc-hero p { max-width: 680px; font-size: 1.1rem; opacity: .95; }
+.lc-eyebrow {
+  display: inline-block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  background: rgba(255,255,255,.18); padding: 4px 12px; border-radius: 99px; margin-bottom: 14px;
+}
+.lc-course .lc-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+.lc-meta li { background: rgba(0,0,0,.18); padding: 6px 14px; border-radius: 99px; font-size: .9rem; margin: 0; }
+
+/* ---------- Table of contents ---------- */
+.lc-toc { background: var(--lc-card); border: 1px solid var(--lc-line); border-radius: var(--lc-radius); padding: 22px 28px; margin: 28px 20px; }
+.lc-toc ol { counter-reset: toc; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 24px; }
+.lc-toc li { counter-increment: toc; margin: 0; }
+.lc-toc a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--lc-ink); padding: 6px 8px; border-radius: 8px; }
+.lc-toc a::before { content: counter(toc, decimal-leading-zero); font-weight: 700; color: var(--lc-accent); font-size: .85rem; }
+.lc-toc a:hover { background: var(--lc-bg); }
+.lc-toc .lc-time { margin-left: auto; color: var(--lc-muted); font-size: .8rem; white-space: nowrap; }
+
+/* ---------- Sections (lessons / slides) ---------- */
+.lc-section { background: var(--lc-card); border: 1px solid var(--lc-line); border-radius: var(--lc-radius); padding: 32px 36px; margin: 24px 20px; }
+.lc-section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.lc-num {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700;
+  background: var(--lc-primary); color: #fff;
+}
+.lc-section-head h2 { margin: 0; }
+.lc-kicker { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--lc-accent); font-weight: 700; }
+.lc-module-banner { background: var(--lc-primary); color: #fff; border-radius: var(--lc-radius); padding: 20px 28px; margin: 40px 20px 0; }
+.lc-module-banner h2 { color: #fff; margin: 0; }
+.lc-module-banner p { margin: 6px 0 0; opacity: .9; }
+
+/* ---------- Visual placeholder (swap for real images) ---------- */
+.lc-visual {
+  display: flex; align-items: center; gap: 18px;
+  border: 2px dashed var(--lc-line); border-radius: var(--lc-radius);
+  background: linear-gradient(135deg, #fff 0%, var(--lc-bg) 100%);
+  padding: 18px 22px; margin: 0 0 20px; color: var(--lc-muted);
+}
+.lc-visual .lc-icon { font-size: 2.6rem; line-height: 1; }
+.lc-visual small { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.lc-visual img { max-width: 100%; border-radius: 8px; }
+
+/* ---------- Callouts ---------- */
+.lc-callout { border-left: 5px solid var(--lc-primary-2); background: #eef6f8; padding: 16px 20px; border-radius: 0 var(--lc-radius) var(--lc-radius) 0; margin: 0 0 18px; }
+.lc-callout.lc-tip { border-color: var(--lc-accent); background: #fff4ec; }
+.lc-callout.lc-warn { border-color: var(--lc-bad); background: var(--lc-bad-bg); }
+.lc-callout p:last-child { margin-bottom: 0; }
+.lc-quote { font-size: 1.25rem; font-style: italic; color: var(--lc-primary); border-left: 4px solid var(--lc-accent); padding-left: 18px; margin: 0 0 20px; }
+.lc-todo { color: #5c4a00; background: #fff8c5; border: 1px dashed #c9a400; padding: 2px 6px; border-radius: 4px; font-size: .9em; }
+
+/* ---------- Cards / grids ---------- */
+.lc-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0 0 18px; }
+.lc-card { background: var(--lc-bg); border: 1px solid var(--lc-line); border-radius: var(--lc-radius); padding: 18px; }
+.lc-card h3, .lc-card h4 { margin-bottom: .3em; }
+.lc-card p:last-child { margin-bottom: 0; }
+.lc-card .lc-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+
+/* Objectives list */
+.lc-course .lc-objectives { list-style: none; padding: 0; counter-reset: obj; }
+.lc-objectives li { counter-increment: obj; position: relative; padding: 12px 14px 12px 54px; background: var(--lc-bg); border-radius: 10px; margin-bottom: 10px; }
+.lc-objectives li::before {
+  content: counter(obj); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--lc-accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem;
+}
+
+/* SMART letters */
+.lc-smart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 0 0 20px; }
+.lc-smart a, .lc-smart div {
+  text-decoration: none; text-align: center; padding: 16px 6px; border-radius: var(--lc-radius);
+  background: var(--lc-primary); color: #fff; transition: transform .15s ease, background .15s ease;
+}
+.lc-smart a:hover { transform: translateY(-3px); background: var(--lc-accent); }
+.lc-smart b { display: block; font-size: 2.2rem; line-height: 1; }
+.lc-smart span { font-size: .85rem; }
+.lc-letter { float: left; font-size: 4rem; line-height: .9; font-weight: 800; color: var(--lc-accent); margin: 0 18px 4px 0; }
+
+/* ---------- Flip cards (CSS only; hover or keyboard focus) ---------- */
+.lc-flip { perspective: 900px; min-height: 170px; outline: none; }
+.lc-flip-inner { position: relative; width: 100%; height: 100%; min-height: 170px; transition: transform .5s ease; transform-style: preserve-3d; }
+.lc-flip:hover .lc-flip-inner, .lc-flip:focus .lc-flip-inner, .lc-flip:focus-within .lc-flip-inner { transform: rotateY(180deg); }
+.lc-flip-front, .lc-flip-back {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--lc-radius); padding: 18px; display: flex; flex-direction: column; justify-content: center;
+}
+.lc-flip-front { background: var(--lc-primary); color: #fff; text-align: center; }
+.lc-flip-front .lc-icon { font-size: 2.2rem; }
+.lc-flip-front small { opacity: .8; font-size: .78rem; margin-top: 6px; }
+.lc-flip-back { background: #fff; border: 2px solid var(--lc-primary-2); transform: rotateY(180deg); font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .lc-flip-inner { transition: none; } }
+
+/* ---------- Before / after comparison ---------- */
+.lc-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 18px; }
+.lc-compare > div { border-radius: var(--lc-radius); padding: 16px 18px; }
+.lc-compare .lc-bad { background: var(--lc-bad-bg); border: 1px solid #f5c2bd; }
+.lc-compare .lc-good { background: var(--lc-good-bg); border: 1px solid #b7e1c8; }
+.lc-compare h4 { margin: 0 0 6px; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.lc-compare .lc-bad h4 { color: var(--lc-bad); }
+.lc-compare .lc-good h4 { color: var(--lc-good); }
+.lc-compare p { margin: 0; font-weight: 600; }
+.lc-course .lc-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 10px 0 0; }
+.lc-tags li { margin: 0; font-size: .78rem; padding: 3px 10px; border-radius: 99px; background: #fff; border: 1px solid var(--lc-line); }
+
+/* ---------- Disclosure / reveal ---------- */
+.lc-course details { border: 1px solid var(--lc-line); border-radius: 10px; background: #fff; margin: 0 0 12px; }
+.lc-course summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--lc-primary); list-style: none; display: flex; gap: 10px; align-items: center; }
+.lc-course summary::-webkit-details-marker { display: none; }
+.lc-course summary::before { content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--lc-bg); font-weight: 700; flex: 0 0 auto; }
+.lc-course details[open] > summary::before { content: "\2212"; background: var(--lc-accent); color: #fff; }
+.lc-course details > div { padding: 0 18px 14px 50px; }
+.lc-course details.lc-script { background: #fbfbfd; }
+.lc-course details.lc-script summary { font-weight: 500; font-size: .9rem; color: var(--lc-muted); }
+.lc-course details.lc-script > div { font-style: italic; color: var(--lc-muted); }
+
+/* ---------- Tabs (CSS-only radio tabs) ---------- */
+.lc-tabs { display: flex; flex-wrap: wrap; margin: 0 0 18px; }
+.lc-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.lc-tabs > label {
+  order: 1; cursor: pointer; padding: 10px 18px; font-weight: 600; color: var(--lc-muted);
+  border-bottom: 3px solid var(--lc-line); flex: 1 1 auto; text-align: center;
+}
+.lc-tabs > .lc-tab-panel { order: 2; display: none; width: 100%; padding: 18px 4px 0; }
+.lc-tabs > input:checked + label { color: var(--lc-primary); border-bottom-color: var(--lc-accent); }
+.lc-tabs > input:checked + label + .lc-tab-panel { display: block; }
+.lc-tabs > input:focus-visible + label { outline: 3px solid var(--lc-accent); outline-offset: -3px; }
+
+/* ---------- Knowledge check (CSS-only radio quiz) ---------- */
+.lc-quiz { border: 2px solid var(--lc-primary-2); border-radius: var(--lc-radius); padding: 20px 22px; margin: 0 0 18px; background: #fff; }
+.lc-quiz legend { font-weight: 700; color: var(--lc-primary); padding: 0 8px; }
+.lc-quiz .lc-q { font-weight: 600; margin-bottom: 12px; }
+.lc-quiz > input { position: absolute; opacity: 0; pointer-events: none; }
+.lc-quiz > label {
+  display: block; cursor: pointer; padding: 10px 14px 10px 42px; margin-bottom: 8px; position: relative;
+  border: 1px solid var(--lc-line); border-radius: 10px; background: var(--lc-bg);
+}
+.lc-quiz > label::before {
+  content: ""; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--lc-muted); background: #fff;
+}
+.lc-quiz > label:hover { border-color: var(--lc-primary-2); }
+.lc-quiz > input:focus-visible + label { outline: 3px solid var(--lc-accent); }
+.lc-quiz > input:checked + label { border-color: var(--lc-primary); background: #eef6f8; }
+.lc-quiz > input:checked + label::before { border-color: var(--lc-primary); background: var(--lc-primary); box-shadow: inset 0 0 0 3px #fff; }
+.lc-quiz > input.ok:checked + label { border-color: var(--lc-good); background: var(--lc-good-bg); }
+.lc-quiz > input.no:checked + label { border-color: var(--lc-bad); background: var(--lc-bad-bg); }
+.lc-fb { display: none; padding: 12px 16px; border-radius: 10px; margin-top: 10px; }
+.lc-fb.ok { background: var(--lc-good-bg); color: var(--lc-good); }
+.lc-fb.no { background: var(--lc-bad-bg); color: var(--lc-bad); }
+.lc-quiz > input.ok:checked ~ .lc-fb.ok, .lc-quiz > input.no:checked ~ .lc-fb.no { display: block; }
+.lc-fb b { display: block; }
+
+/* ---------- Worksheet / reflection ---------- */
+.lc-worksheet { background: #fffdf7; border: 1px solid #f0e2c2; border-radius: var(--lc-radius); padding: 20px 22px; margin: 0 0 18px; }
+.lc-field { margin-bottom: 14px; }
+.lc-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.lc-field small { display: block; color: var(--lc-muted); margin-bottom: 6px; }
+.lc-field textarea, .lc-field input[type="text"] {
+  width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--lc-line); border-radius: 8px; background: #fff; resize: vertical;
+}
+.lc-course .lc-checklist { list-style: none; padding: 0; }
+.lc-checklist li { margin: 0 0 6px; }
+.lc-checklist label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.lc-checklist input { margin-top: 6px; accent-color: var(--lc-good); width: 18px; height: 18px; flex: 0 0 auto; }
+.lc-checklist input:checked + span { color: var(--lc-good); }
+
+/* ---------- Buttons ---------- */
+.lc-btn {
+  display: inline-block; background: var(--lc-accent); color: #fff !important; text-decoration: none; font-weight: 700;
+  padding: 12px 22px; border-radius: 99px; margin: 4px 8px 4px 0; border: 0;
+}
+.lc-btn:hover { filter: brightness(1.08); }
+.lc-btn.lc-secondary { background: var(--lc-primary); }
+
+/* ---------- Tables ---------- */
+.lc-table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: .95rem; }
+.lc-table th, .lc-table td { border: 1px solid var(--lc-line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.lc-table th { background: var(--lc-primary); color: #fff; }
+.lc-table tr:nth-child(even) td { background: var(--lc-bg); }
+
+/* ---------- Verb bank ---------- */
+.lc-course .lc-verbs { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.lc-verbs li { margin: 0; padding: 4px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--lc-line); font-size: .9rem; }
+.lc-verbs.lc-avoid li { background: var(--lc-bad-bg); border-color: #f5c2bd; text-decoration: line-through; color: var(--lc-bad); }
+
+/* ---------- Timeline / steps ---------- */
+.lc-course .lc-steps { list-style: none; padding: 0; counter-reset: step; }
+.lc-steps li { counter-increment: step; position: relative; padding: 0 0 18px 52px; margin: 0; }
+.lc-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--lc-primary-2); color: #fff; font-weight: 700; display: grid; place-items: center;
+}
+.lc-steps li::after { content: ""; position: absolute; left: 16px; top: 36px; bottom: 2px; width: 2px; background: var(--lc-line); }
+.lc-steps li:last-child::after { display: none; }
+
+/* ---------- Branching scenario (CSS :target) ---------- */
+.lc-branch { border: 2px solid var(--lc-primary); border-radius: var(--lc-radius); overflow: hidden; margin: 0 0 18px; }
+.lc-branch-step { display: none; padding: 20px 22px; background: #fff; }
+.lc-branch-step.lc-start { display: block; }
+.lc-branch-step:target { display: block; }
+.lc-branch:has(.lc-branch-step:target) .lc-branch-step.lc-start:not(:target) { display: none; }
+.lc-branch-bar { background: var(--lc-primary); color: #fff; padding: 10px 22px; font-weight: 600; }
+.lc-choices { display: grid; gap: 10px; margin-top: 12px; }
+.lc-choices a { display: block; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--lc-line); background: var(--lc-bg); text-decoration: none; color: var(--lc-ink); }
+.lc-choices a:hover { border-color: var(--lc-primary-2); background: #eef6f8; }
+.lc-outcome { padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-weight: 600; }
+.lc-outcome.ok { background: var(--lc-good-bg); color: var(--lc-good); }
+.lc-outcome.mid { background: #fff4ec; color: #a24a0c; }
+.lc-outcome.no { background: var(--lc-bad-bg); color: var(--lc-bad); }
+.lc-chat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.lc-chat p { max-width: 80%; padding: 10px 14px; border-radius: 14px; margin: 0; }
+.lc-chat .lc-them { background: var(--lc-bg); align-self: flex-start; border-bottom-left-radius: 4px; }
+.lc-chat .lc-you { background: var(--lc-primary-2); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+/* ---------- Embed slot (for video / Articulate / H5P) ---------- */
+.lc-embed { aspect-ratio: 16 / 9; border-radius: var(--lc-radius); background: #10242b; color: #cfe3e8; display: grid; place-items: center; text-align: center; padding: 20px; margin: 0 0 18px; }
+.lc-embed .lc-icon { font-size: 3rem; display: block; }
+.lc-embed iframe { width: 100%; height: 100%; border: 0; border-radius: var(--lc-radius); }
+
+/* ---------- Footer / progress ---------- */
+.lc-next { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--lc-line); font-size: .9rem; }
+.lc-next a { text-decoration: none; font-weight: 600; }
+.lc-footer { text-align: center; color: var(--lc-muted); font-size: .85rem; margin: 30px 20px 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .lc-course { font-size: 16px; }
+  .lc-hero { padding: 36px 22px 30px; }
+  .lc-hero h1 { font-size: 1.7rem; }
+  .lc-section { padding: 22px 18px; margin: 18px 10px; }
+  .lc-toc, .lc-module-banner { margin-left: 10px; margin-right: 10px; }
+  .lc-compare { grid-template-columns: 1fr; }
+  .lc-smart { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .lc-smart b { font-size: 1.6rem; }
+  .lc-smart span { font-size: .65rem; }
+}
+
+/* ---------- Print (handouts) ---------- */
+@media print {
+  .lc-course { background: #fff; font-size: 12pt; max-width: none; }
+  .lc-hero { background: none !important; color: #000; border-bottom: 3px solid #000; }
+  .lc-hero h1, .lc-hero .lc-eyebrow { color: #000; }
+  .lc-section { border: 0; page-break-inside: avoid; padding: 10px 0; margin: 10px 0; }
+  .lc-toc, .lc-quiz, .lc-embed, .lc-btn, .lc-next, .lc-visual, .lc-no-print { display: none !important; }
+  .lc-course details > div { display: block !important; }
+}
+
+</style>
+
+<!-- ============ I. INTRODUCTION ============ -->
+<header class="lc-hero" id="top">
+  <span class="lc-eyebrow">Faculty Development · Technology Training</span>
+  <h1>Integrating ScholarRx into Your Teaching</h1>
+  <p>A practical guide to navigating ScholarRx, customizing learning paths, using collaborative tools and building assessments for your courses.</p>
+  <ul class="lc-meta">
+    <li>⏱ About 30 minutes</li>
+    <li>🧭 6 sections</li>
+    <li>🖨 Printable quick-reference handout</li>
+  </ul>
+</header>
+
+<nav class="lc-toc" aria-label="Training contents">
+  <h2>Training Outline</h2>
+  <ol>
+    <li><a href="#intro">Introduction <span class="lc-time">2 min</span></a></li>
+    <li><a href="#understanding">Understanding ScholarRx <span class="lc-time">5 min</span></a></li>
+    <li><a href="#navigating">Navigating the Platform <span class="lc-time">5 min</span></a></li>
+    <li><a href="#teaching">Incorporating ScholarRx into Teaching <span class="lc-time">10 min</span></a></li>
+    <li><a href="#support">Troubleshooting &amp; Support <span class="lc-time">4 min</span></a></li>
+    <li><a href="#conclusion">Conclusion &amp; Q&amp;A <span class="lc-time">4 min</span></a></li>
+    <li><a href="#handout">Quick-Reference Handout <span class="lc-time">print</span></a></li>
+  </ol>
+</nav>
+
+<section class="lc-section" id="intro">
+  <div class="lc-section-head"><span class="lc-num">I</span><div><span class="lc-kicker">2 minutes</span><h2>Introduction</h2></div></div>
+  <h3>Welcome &amp; Overview</h3>
+  <p>Welcome! This training introduces <strong>ScholarRx</strong> and shows how to bring it into your courses. Integrating technology like ScholarRx into medical education helps us deliver consistent, high-quality content and spend more class time on application, discussion and clinical reasoning.</p>
+  <div class="lc-embed">
+    <div><span class="lc-icon" aria-hidden="true">▶️</span>Welcome video / recorded walkthrough<br><span class="lc-todo">Paste your recording’s embed code (Kaltura, YouTube, Panopto…) here</span></div>
+  </div>
+  <h3>Learning Objectives</h3>
+  <p>By the end of this training, you will be able to:</p>
+  <ol class="lc-objectives">
+    <li><strong>Describe</strong> the purpose of ScholarRx and its key features for medical education.</li>
+    <li><strong>Navigate</strong> the ScholarRx interface to locate resources relevant to a course you teach.</li>
+    <li><strong>Customize</strong> a learning path aligned to your course objectives.</li>
+    <li><strong>Select</strong> collaborative and assessment tools to increase student engagement.</li>
+    <li><strong>Identify</strong> common issues and the right support channel to resolve them.</li>
+  </ol>
+  <div class="lc-callout"><p><strong>Why this matters:</strong> ScholarRx can enhance both teaching and learning. Faculty get organized, curated content, and students get flexible access to resources that reinforce what happens in class.</p></div>
+  <div class="lc-next"><a href="#top">↑ Top</a><a href="#understanding">Next: Understanding ScholarRx →</a></div>
+</section>
+
+<!-- ============ II. UNDERSTANDING ============ -->
+<section class="lc-section" id="understanding">
+  <div class="lc-section-head"><span class="lc-num">II</span><div><span class="lc-kicker">5 minutes</span><h2>Understanding ScholarRx</h2></div></div>
+  <h3>Background</h3>
+  <div class="lc-tabs">
+    <input type="radio" name="sx-bg" id="sx-bg1" checked><label for="sx-bg1">History &amp; Context</label>
+    <div class="lc-tab-panel">
+      <p>ScholarRx is a digital learning platform built for medical education. <span class="lc-todo">Add a brief, institution-approved history: when it was founded, who uses it, and why our program adopted it.</span></p>
+    </div>
+    <input type="radio" name="sx-bg" id="sx-bg2"><label for="sx-bg2">Evolution</label>
+    <div class="lc-tab-panel">
+      <p>Explain how the platform has evolved and how our institution’s use of it has grown. <span class="lc-todo">Add key milestones or a short timeline.</span></p>
+    </div>
+    <input type="radio" name="sx-bg" id="sx-bg3"><label for="sx-bg3">Challenges It Addresses</label>
+    <div class="lc-tab-panel">
+      <p>Medical education faces a growing body of knowledge, limited contact hours, and learners who need flexible, self-directed study options. Platforms like ScholarRx help by:</p>
+      <ul>
+        <li>Organizing large amounts of content into manageable, searchable units</li>
+        <li>Giving students on-demand access outside scheduled class time</li>
+        <li>Supporting active and collaborative learning</li>
+        <li>Connecting content directly to assessment</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Features &amp; Capabilities</h3>
+  <p>Hover over or tab to each card to learn more.</p>
+  <div class="lc-grid">
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">🗂️</span><strong>Content Organization</strong><small>hover / focus</small></div><div class="lc-flip-back">Resources are structured so you can group, sequence and align content to course topics.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">🔎</span><strong>Search Functionality</strong><small>hover / focus</small></div><div class="lc-flip-back">Quickly find content by topic, system or keyword to build sessions and point students to resources.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">💬</span><strong>Collaborative Tools</strong><small>hover / focus</small></div><div class="lc-flip-back">Discussion forums and shared annotations encourage interaction among students and faculty.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">✅</span><strong>Assessment Integration</strong><small>hover / focus</small></div><div class="lc-flip-back">Create quizzes and assessments tied to content to check understanding and track progress.</div></div></div>
+  </div>
+  <div class="lc-next"><a href="#intro">← Previous</a><a href="#navigating">Next: Navigating the Platform →</a></div>
+</section>
+
+<!-- ============ III. NAVIGATING ============ -->
+<section class="lc-section" id="navigating">
+  <div class="lc-section-head"><span class="lc-num">III</span><div><span class="lc-kicker">5 minutes</span><h2>Navigating the Platform</h2></div></div>
+  <h3>User Interface</h3>
+  <div class="lc-visual"><span class="lc-icon" aria-hidden="true">🖥️</span><div><small>Screenshot</small>Annotated screenshot of the ScholarRx home/dashboard with each section numbered. <span class="lc-todo">Insert screenshot</span></div></div>
+  <table class="lc-table">
+    <thead><tr><th style="width:30%;">Section</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><span class="lc-todo">① Section name</span></td><td><span class="lc-todo">What faculty use it for</span></td></tr>
+      <tr><td><span class="lc-todo">② Section name</span></td><td><span class="lc-todo">What faculty use it for</span></td></tr>
+      <tr><td><span class="lc-todo">③ Section name</span></td><td><span class="lc-todo">What faculty use it for</span></td></tr>
+      <tr><td><span class="lc-todo">④ Section name</span></td><td><span class="lc-todo">What faculty use it for</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Accessing Resources</h3>
+  <p>Follow these steps to find and open resources for your course:</p>
+  <ol class="lc-steps">
+    <li><strong>Log in</strong> to ScholarRx. <span class="lc-todo">Add login URL / SSO instructions</span></li>
+    <li><strong>Search or browse</strong> by topic, organ system or keyword.</li>
+    <li><strong>Filter results</strong> to narrow to the resource type you need.</li>
+    <li><strong>Preview</strong> the resource to confirm it fits your learning objectives.</li>
+    <li><strong>Save or add</strong> it to your course or learning path.</li>
+  </ol>
+  <div class="lc-callout lc-tip"><p><strong>Tip:</strong> Search first with your session’s learning objectives. Using their key terms brings up the most relevant content fastest.</p></div>
+
+  <fieldset class="lc-quiz">
+    <legend>Knowledge check</legend>
+    <p class="lc-q">You need content on renal physiology for next week’s session. What is the most efficient first step?</p>
+    <input type="radio" name="sx-q1" id="sx-q1a" class="no"><label for="sx-q1a">Scroll through every resource on the platform</label>
+    <input type="radio" name="sx-q1" id="sx-q1b" class="ok"><label for="sx-q1b">Search using key terms from your session’s learning objectives, then filter</label>
+    <input type="radio" name="sx-q1" id="sx-q1c" class="no"><label for="sx-q1c">Ask students to find the content themselves</label>
+    <div class="lc-fb ok"><b>Correct!</b> Searching with objective-aligned terms and then filtering is the fastest way to relevant content.</div>
+    <div class="lc-fb no"><b>Not quite.</b> The search and filter tools are designed to get you to relevant content quickly.</div>
+  </fieldset>
+  <div class="lc-next"><a href="#understanding">← Previous</a><a href="#teaching">Next: Incorporating into Teaching →</a></div>
+</section>
+
+<!-- ============ IV. TEACHING ============ -->
+<section class="lc-section" id="teaching">
+  <div class="lc-section-head"><span class="lc-num">IV</span><div><span class="lc-kicker">10 minutes</span><h2>Incorporating ScholarRx into Teaching</h2></div></div>
+
+  <div class="lc-tabs">
+    <input type="radio" name="sx-tch" id="sx-t1" checked><label for="sx-t1">🛤️ Learning Paths</label>
+    <div class="lc-tab-panel">
+      <h3>Customizing Learning Paths</h3>
+      <p>Learning paths let you tailor content to specific courses. You can adapt them to different curricular needs, whether that is a systems-based block, a clerkship or a board-review course.</p>
+      <ol class="lc-steps">
+        <li>Start from your course or session learning objectives.</li>
+        <li>Search for and select resources that match each objective.</li>
+        <li>Sequence the resources in the order students should complete them.</li>
+        <li>Add instructions, due dates or checkpoints.</li>
+        <li>Publish or share the path with your students.</li>
+      </ol>
+      <div class="lc-visual"><span class="lc-icon" aria-hidden="true">🎬</span><div><small>Demo</small>Screen recording or screenshots of building a learning path. <span class="lc-todo">Insert media</span></div></div>
+    </div>
+
+    <input type="radio" name="sx-tch" id="sx-t2"><label for="sx-t2">💬 Collaboration</label>
+    <div class="lc-tab-panel">
+      <h3>Collaborative Tools</h3>
+      <p>Collaborative features help students engage with the content and with each other.</p>
+      <div class="lc-grid">
+        <div class="lc-card"><span class="lc-icon" aria-hidden="true">🗣️</span><h4>Discussion Forums</h4><p>Post a clinical question tied to a resource and ask students to reason through it together before class.</p></div>
+        <div class="lc-card"><span class="lc-icon" aria-hidden="true">🖍️</span><h4>Shared Annotations</h4><p>Highlight key concepts and add faculty notes so students see what to focus on and why.</p></div>
+      </div>
+      <div class="lc-callout lc-tip"><p><strong>Engagement idea:</strong> Assign a resource as pre-work, have students post one question in the forum, and use the most common questions to plan your in-class session.</p></div>
+    </div>
+
+    <input type="radio" name="sx-tch" id="sx-t3"><label for="sx-t3">✅ Assessment</label>
+    <div class="lc-tab-panel">
+      <h3>Assessment Integration</h3>
+      <p>ScholarRx can be part of your assessment strategy. Quizzes and assessments created in the platform show whether students have mastered the content.</p>
+      <table class="lc-table">
+        <thead><tr><th>Use</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Readiness check</td><td>A short quiz students complete before a flipped-classroom session</td></tr>
+          <tr><td>Formative practice</td><td>Ungraded practice questions after each learning-path module</td></tr>
+          <tr><td>Progress monitoring</td><td>Review performance data to spot topics the class is struggling with</td></tr>
+        </tbody>
+      </table>
+      <div class="lc-visual"><span class="lc-icon" aria-hidden="true">🎬</span><div><small>Demo</small>Walkthrough of creating a quiz in ScholarRx. <span class="lc-todo">Insert media</span></div></div>
+    </div>
+  </div>
+
+  <fieldset class="lc-quiz">
+    <legend>Knowledge check</legend>
+    <p class="lc-q">You want students to arrive at class having reviewed key content and ready to discuss it. Which combination fits best?</p>
+    <input type="radio" name="sx-q2" id="sx-q2a" class="ok"><label for="sx-q2a">A learning path with a short readiness quiz and a discussion forum prompt</label>
+    <input type="radio" name="sx-q2" id="sx-q2b" class="no"><label for="sx-q2b">A list of resources emailed the night before</label>
+    <input type="radio" name="sx-q2" id="sx-q2c" class="no"><label for="sx-q2c">A final exam at the end of the course</label>
+    <div class="lc-fb ok"><b>Correct!</b> A path organizes the pre-work, the quiz checks readiness, and the forum starts the discussion.</div>
+    <div class="lc-fb no"><b>Not quite.</b> Think about which option combines content, a readiness check and engagement before class.</div>
+  </fieldset>
+  <div class="lc-next"><a href="#navigating">← Previous</a><a href="#support">Next: Troubleshooting &amp; Support →</a></div>
+</section>
+
+<!-- ============ V. SUPPORT ============ -->
+<section class="lc-section" id="support">
+  <div class="lc-section-head"><span class="lc-num">V</span><div><span class="lc-kicker">4 minutes</span><h2>Troubleshooting &amp; Support</h2></div></div>
+  <h3>Common Issues</h3>
+  <p>Select an issue to see the solution.</p>
+  <details><summary>I can’t log in or my access isn’t working</summary><div><p>Check that you are using the correct login method. <span class="lc-todo">Add SSO / account request instructions and who grants faculty access.</span></p></div></details>
+  <details><summary>I can’t find the content I’m looking for</summary><div><p>Try broader search terms, clear any active filters, or browse by system/topic. If content still seems missing, contact support to confirm it is in your institution’s subscription.</p></div></details>
+  <details><summary>Students can’t see my learning path</summary><div><p>Confirm the path is published or shared and that students are enrolled in the correct course or group. <span class="lc-todo">Add platform-specific steps.</span></p></div></details>
+  <details><summary>Quiz results aren’t showing up</summary><div><p>Check the quiz availability dates and whether students have submitted. <span class="lc-todo">Add steps for where to view results and how they sync with the LMS gradebook, if applicable.</span></p></div></details>
+  <details><summary>Something else</summary><div><p>Take a screenshot of the issue, note the time and what you were doing, and contact one of the support channels below.</p></div></details>
+
+  <h3>Support Channels</h3>
+  <div class="lc-grid">
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🏫</span><h4>Instructional Design Team</h4><p>Course design, learning paths, assessment strategy.<br><span class="lc-todo">Email / booking link</span></p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🛠️</span><h4>IT / Help Desk</h4><p>Login, access and technical issues.<br><span class="lc-todo">Phone / ticket link</span></p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">📘</span><h4>ScholarRx Help Resources</h4><p>Vendor documentation and support.<br><span class="lc-todo">Help center link</span></p></div>
+  </div>
+  <div class="lc-callout"><p><strong>Don’t hesitate to ask for help.</strong> Support is there so you can focus on teaching.</p></div>
+  <div class="lc-next"><a href="#teaching">← Previous</a><a href="#conclusion">Next: Conclusion →</a></div>
+</section>
+
+<!-- ============ VI. CONCLUSION ============ -->
+<section class="lc-section" id="conclusion">
+  <div class="lc-section-head"><span class="lc-num">VI</span><div><span class="lc-kicker">4 minutes</span><h2>Conclusion &amp; Q&amp;A</h2></div></div>
+  <h3>Recap</h3>
+  <ul class="lc-checklist">
+    <li><label><input type="checkbox"><span>I can describe what ScholarRx is and its key features.</span></label></li>
+    <li><label><input type="checkbox"><span>I can navigate the interface and find resources for my course.</span></label></li>
+    <li><label><input type="checkbox"><span>I can customize a learning path for my students.</span></label></li>
+    <li><label><input type="checkbox"><span>I know how to use collaborative tools and build assessments.</span></label></li>
+    <li><label><input type="checkbox"><span>I know where to go for help.</span></label></li>
+  </ul>
+  <p class="lc-quote">ScholarRx helps educators deliver organized, engaging content and helps learners take ownership of their learning.</p>
+  <h3>Questions?</h3>
+  <p>If you have questions, submit them below and the team will follow up.</p>
+  <!-- TODO: link to LMS discussion board / survey / form -->
+  <a class="lc-btn" href="#">💬 Submit a question</a>
+  <a class="lc-btn lc-secondary" href="#handout">🖨 View the handout</a>
+  <p style="margin-top:12px;"><strong>Contact:</strong> <span class="lc-todo">Name, email, office hours</span></p>
+</section>
+
+<!-- ============ HANDOUT ============ -->
+<section class="lc-section" id="handout">
+  <div class="lc-section-head"><span class="lc-num">📄</span><div><span class="lc-kicker">Print or save as PDF (Ctrl/Cmd + P)</span><h2>ScholarRx Quick-Reference Handout</h2></div></div>
+  <div class="lc-grid">
+    <div class="lc-card">
+      <h4>I. Introduction</h4>
+      <ul><li>ScholarRx: modernizing how medical education is delivered</li><li>Why integrating technology matters</li></ul>
+    </div>
+    <div class="lc-card">
+      <h4>II. Understanding ScholarRx</h4>
+      <ul><li>Evolution and purpose</li><li>Challenges it addresses in medical education</li><li>Features: content organization, search, collaborative tools</li></ul>
+    </div>
+    <div class="lc-card">
+      <h4>III. Navigating the Platform</h4>
+      <ul><li>Layout and sections</li><li>User-friendly navigation</li><li>Finding relevant content</li><li>Streamlined access</li></ul>
+    </div>
+    <div class="lc-card">
+      <h4>IV. Incorporating into Teaching</h4>
+      <ul><li>Tailor learning paths to courses</li><li>Flexible curriculum design</li><li>Discussion forums &amp; annotations</li><li>Create quizzes; assess progress</li></ul>
+    </div>
+    <div class="lc-card">
+      <h4>V. Troubleshooting &amp; Support</h4>
+      <ul><li>Anticipate common challenges</li><li>Solutions and resources</li><li>Available support channels</li><li>Contact info: <span class="lc-todo">add</span></li></ul>
+    </div>
+    <div class="lc-card">
+      <h4>VI. Conclusion</h4>
+      <ul><li>ScholarRx’s value in medical education</li><li>Supporting both educators and learners</li></ul>
+    </div>
+  </div>
+</section>
+
+<p class="lc-footer">Integrating ScholarRx into Your Teaching · Faculty Development Series</p>
+</div>
+</body>
+</html>

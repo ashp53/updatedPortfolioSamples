@@ -1,0 +1,300 @@
+/* ==========================================================================
+   LMS Course Templates — course.css
+   --------------------------------------------------------------------------
+   Theme: change the values in :root to rebrand every template.
+   All colour pairs meet WCAG 2.1 AA contrast (4.5:1 for body text).
+   Everything is scoped under .course so it will not clash with the
+   LMS's own styles when the page is embedded.
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --brand:        #1f4e79;   /* headers, links, primary buttons */
+  --brand-dark:   #163a5a;   /* hover / banner gradient */
+  --brand-light:  #e8f0f8;   /* tinted backgrounds */
+  --accent:       #c2571a;   /* highlights, module numbers */
+
+  /* Neutrals */
+  --text:         #1d2430;
+  --text-muted:   #4f5b6b;
+  --border:       #d4dae2;
+  --surface:      #ffffff;
+  --surface-alt:  #f5f7fa;
+
+  /* Callout colours (background / border+icon) */
+  --info-bg:      #e8f0f8;  --info:      #1f4e79;
+  --tip-bg:       #e9f6ee;  --tip:       #1e6b3a;
+  --warn-bg:      #fff4e0;  --warn:      #8a4b00;
+  --danger-bg:    #fdecec;  --danger:    #a12a2a;
+
+  /* Type & spacing */
+  --font-body:    "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head:    Georgia, "Times New Roman", serif;
+  --radius:       8px;
+  --space:        1rem;
+  --max-width:    60rem;
+}
+
+/* ---------- Base ---------------------------------------------------------- */
+
+.course {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space) calc(var(--space) * 3);
+}
+
+.course *,
+.course *::before,
+.course *::after { box-sizing: border-box; }
+
+.course h1, .course h2, .course h3, .course h4 {
+  font-family: var(--font-head);
+  color: var(--brand);
+  line-height: 1.25;
+  margin: 1.75em 0 0.5em;
+}
+.course h1 { font-size: 2rem; }
+.course h2 { font-size: 1.5rem; border-bottom: 2px solid var(--brand-light); padding-bottom: 0.25em; }
+.course h3 { font-size: 1.2rem; }
+.course h4 { font-size: 1.05rem; color: var(--text); }
+
+.course p, .course ul, .course ol { margin: 0 0 1em; }
+.course li { margin-bottom: 0.35em; }
+
+.course a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.course a:hover { color: var(--brand-dark); text-decoration-thickness: 2px; }
+.course a:focus-visible,
+.course summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.course img { max-width: 100%; height: auto; border-radius: var(--radius); }
+
+.course hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+.course .muted { color: var(--text-muted); font-size: 0.95rem; }
+
+/* Visually hidden text for screen readers */
+.course .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Banner -------------------------------------------------------- */
+
+.course .banner {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  color: #ffffff;
+  padding: 2rem 1.75rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+  margin: 0 calc(var(--space) * -1) 1.5rem;
+}
+.course .banner h1 { color: #ffffff; margin: 0.25rem 0 0.5rem; }
+.course .banner p  { margin: 0; max-width: 42rem; }
+.course .banner .eyebrow {
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.8rem; font-weight: 600; color: #ffffff; opacity: 0.9;
+}
+
+/* ---------- Breadcrumb & page nav ---------------------------------------- */
+
+.course .breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin: 1rem 0; }
+.course .breadcrumb a { color: var(--text-muted); }
+
+.course .page-nav {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 1.25rem;
+}
+
+/* ---------- Buttons ------------------------------------------------------- */
+
+.course .btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--brand);
+}
+.course .btn:hover { background: var(--brand-dark); color: #ffffff; }
+.course .btn-outline { background: transparent; color: var(--brand); }
+.course .btn-outline:hover { background: var(--brand-light); color: var(--brand-dark); }
+
+/* ---------- Cards & grid -------------------------------------------------- */
+
+.course .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.course .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+}
+.course .card h3 { margin-top: 0; }
+.course .card p:last-child { margin-bottom: 0; }
+
+.course .module-num {
+  display: inline-block;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--accent);
+}
+
+/* ---------- Callouts ------------------------------------------------------ */
+
+.course .callout {
+  border-left: 5px solid var(--info);
+  background: var(--info-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 0.9rem 1.1rem;
+  margin: 1.25rem 0;
+}
+.course .callout-title {
+  display: block; font-weight: 700; color: var(--info); margin-bottom: 0.25rem;
+}
+.course .callout p:last-child, .course .callout ul:last-child { margin-bottom: 0; }
+
+.course .callout-tip     { border-left-color: var(--tip);    background: var(--tip-bg); }
+.course .callout-tip .callout-title    { color: var(--tip); }
+.course .callout-warning { border-left-color: var(--warn);   background: var(--warn-bg); }
+.course .callout-warning .callout-title { color: var(--warn); }
+.course .callout-important { border-left-color: var(--danger); background: var(--danger-bg); }
+.course .callout-important .callout-title { color: var(--danger); }
+
+/* ---------- Objectives & checklists -------------------------------------- */
+
+.course .objectives {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.course .objectives h2, .course .objectives h3 { margin-top: 0; border: 0; }
+.course .objectives ol, .course .objectives ul { margin-bottom: 0; }
+
+.course .checklist { list-style: none; padding-left: 0; }
+.course .checklist li { padding-left: 1.75rem; position: relative; }
+.course .checklist li::before {
+  content: "\2610"; /* ☐ */
+  position: absolute; left: 0; color: var(--brand); font-size: 1.1rem; line-height: 1.4;
+}
+
+/* ---------- Meta strip (due date, points, time) -------------------------- */
+
+.course .meta {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem; margin: 1rem 0 1.5rem;
+  background: var(--brand-light); border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+.course .meta strong { color: var(--brand); }
+
+.course .tag {
+  display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px;
+  background: var(--brand-light); color: var(--brand);
+  font-size: 0.8rem; font-weight: 600;
+}
+
+/* ---------- Tables -------------------------------------------------------- */
+
+.course .table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+.course table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.course caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; color: var(--text); }
+.course th, .course td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+.course thead th { background: var(--brand); color: #ffffff; }
+.course tbody tr:nth-child(even) { background: var(--surface-alt); }
+
+/* ---------- Media --------------------------------------------------------- */
+
+.course figure { margin: 1.5rem 0; }
+.course figcaption { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+.course .video {
+  position: relative; padding-top: 56.25%; /* 16:9 */
+  border-radius: var(--radius); overflow: hidden; background: #000000;
+}
+.course .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Accordions / knowledge checks (no JavaScript needed) --------- */
+
+.course details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 0.75rem 0;
+  background: var(--surface);
+}
+.course summary {
+  cursor: pointer; font-weight: 600; padding: 0.8rem 1rem; color: var(--brand);
+}
+.course details[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-alt); }
+.course details > div { padding: 0.8rem 1rem; }
+.course details > div > :last-child { margin-bottom: 0; }
+
+.course .question {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1rem 1.25rem; margin: 1.25rem 0;
+}
+.course .question h3 { margin-top: 0; font-size: 1.05rem; }
+.course .question ol { list-style: upper-alpha; }
+
+/* ---------- Quote --------------------------------------------------------- */
+
+.course blockquote {
+  margin: 1.5rem 0; padding: 0.5rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  font-family: var(--font-head); font-size: 1.1rem; color: var(--text);
+}
+.course blockquote cite { display: block; font-size: 0.9rem; font-family: var(--font-body); color: var(--text-muted); margin-top: 0.5rem; }
+
+/* ---------- Code ---------------------------------------------------------- */
+
+.course code { background: var(--surface-alt); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.92em; }
+.course pre { background: #1d2430; color: #f5f7fa; padding: 1rem; border-radius: var(--radius); overflow-x: auto; }
+.course pre code { background: transparent; padding: 0; color: inherit; }
+
+/* ---------- Instructor / contact block ----------------------------------- */
+
+.course .instructor {
+  display: flex; gap: 1.25rem; align-items: flex-start; flex-wrap: wrap;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem;
+}
+.course .instructor img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.course .instructor h3 { margin-top: 0; }
+
+/* ---------- Timeline (module schedule) ----------------------------------- */
+
+.course .timeline { list-style: none; padding-left: 0; border-left: 3px solid var(--brand-light); margin-left: 0.5rem; }
+.course .timeline li { position: relative; padding: 0 0 1.1rem 1.5rem; }
+.course .timeline li::before {
+  content: ""; position: absolute; left: -0.55rem; top: 0.35rem;
+  width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--brand);
+}
+
+/* ---------- Responsive & print ------------------------------------------- */
+
+@media (max-width: 600px) {
+  .course h1 { font-size: 1.6rem; }
+  .course .banner { padding: 1.5rem 1.25rem; }
+}
+
+@media print {
+  .course .banner { background: none; color: var(--text); border-bottom: 3px solid var(--brand); }
+  .course .banner h1, .course .banner .eyebrow { color: var(--brand); }
+  .course .page-nav, .course .btn { display: none; }
+  .course details > div { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course * { transition: none !important; animation: none !important; }
+}

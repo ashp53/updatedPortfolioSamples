@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastering High-Quality PBL Delivery: A Training Course for Medical Education Instructors</title>
+</head>
+<body style="margin:0;background:#f5f7fa;">
+<div class="lc-course">
+<style>
+/* ==========================================================
+   LMS Course Stylesheet (shared by all three courses)
+   Every rule is scoped under .lc-course so it will not clash
+   with your LMS theme. Change the brand colours here.
+   ========================================================== */
+.lc-course {
+  --lc-primary: #0f4c5c;      /* deep teal: headers, links */
+  --lc-primary-2: #1b7a8c;    /* lighter teal */
+  --lc-accent: #e36414;       /* orange: highlights, CTAs */
+  --lc-ink: #1f2933;
+  --lc-muted: #52606d;
+  --lc-bg: #f5f7fa;
+  --lc-card: #ffffff;
+  --lc-line: #d9e2ec;
+  --lc-good: #1e7d4f;
+  --lc-good-bg: #e6f4ec;
+  --lc-bad: #b42318;
+  --lc-bad-bg: #fdecea;
+  --lc-radius: 12px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--lc-ink);
+  background: var(--lc-bg);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 0 48px;
+}
+.lc-course *, .lc-course *::before, .lc-course *::after { box-sizing: border-box; }
+.lc-course h1, .lc-course h2, .lc-course h3, .lc-course h4 { line-height: 1.25; color: var(--lc-primary); margin: 0 0 .5em; }
+.lc-course h2 { font-size: 1.6rem; }
+.lc-course h3 { font-size: 1.2rem; }
+.lc-course p { margin: 0 0 1em; }
+.lc-course a { color: var(--lc-primary-2); }
+.lc-course a:focus-visible, .lc-course summary:focus-visible, .lc-course label:focus-within {
+  outline: 3px solid var(--lc-accent); outline-offset: 2px;
+}
+.lc-course ul, .lc-course ol { padding-left: 1.3em; margin: 0 0 1em; }
+.lc-course li { margin-bottom: .35em; }
+
+/* ---------- Hero / title ---------- */
+.lc-hero {
+  position: relative;
+  color: #fff;
+  padding: 56px 40px 44px;
+  border-radius: 0 0 var(--lc-radius) var(--lc-radius);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,.14) 0 120px, transparent 121px),
+    radial-gradient(circle at 95% 90%, rgba(255,255,255,.08) 0 180px, transparent 181px),
+    linear-gradient(135deg, var(--lc-primary) 0%, var(--lc-primary-2) 100%);
+  overflow: hidden;
+}
+.lc-hero h1 { color: #fff; font-size: 2.2rem; max-width: 720px; }
+.lc-hero p { max-width: 680px; font-size: 1.1rem; opacity: .95; }
+.lc-eyebrow {
+  display: inline-block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  background: rgba(255,255,255,.18); padding: 4px 12px; border-radius: 99px; margin-bottom: 14px;
+}
+.lc-course .lc-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+.lc-meta li { background: rgba(0,0,0,.18); padding: 6px 14px; border-radius: 99px; font-size: .9rem; margin: 0; }
+
+/* ---------- Table of contents ---------- */
+.lc-toc { background: var(--lc-card); border: 1px solid var(--lc-line); border-radius: var(--lc-radius); padding: 22px 28px; margin: 28px 20px; }
+.lc-toc ol { counter-reset: toc; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 24px; }
+.lc-toc li { counter-increment: toc; margin: 0; }
+.lc-toc a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--lc-ink); padding: 6px 8px; border-radius: 8px; }
+.lc-toc a::before { content: counter(toc, decimal-leading-zero); font-weight: 700; color: var(--lc-accent); font-size: .85rem; }
+.lc-toc a:hover { background: var(--lc-bg); }
+.lc-toc .lc-time { margin-left: auto; color: var(--lc-muted); font-size: .8rem; white-space: nowrap; }
+
+/* ---------- Sections (lessons / slides) ---------- */
+.lc-section { background: var(--lc-card); border: 1px solid var(--lc-line); border-radius: var(--lc-radius); padding: 32px 36px; margin: 24px 20px; }
+.lc-section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.lc-num {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700;
+  background: var(--lc-primary); color: #fff;
+}
+.lc-section-head h2 { margin: 0; }
+.lc-kicker { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--lc-accent); font-weight: 700; }
+.lc-module-banner { background: var(--lc-primary); color: #fff; border-radius: var(--lc-radius); padding: 20px 28px; margin: 40px 20px 0; }
+.lc-module-banner h2 { color: #fff; margin: 0; }
+.lc-module-banner p { margin: 6px 0 0; opacity: .9; }
+
+/* ---------- Visual placeholder (swap for real images) ---------- */
+.lc-visual {
+  display: flex; align-items: center; gap: 18px;
+  border: 2px dashed var(--lc-line); border-radius: var(--lc-radius);
+  background: linear-gradient(135deg, #fff 0%, var(--lc-bg) 100%);
+  padding: 18px 22px; margin: 0 0 20px; color: var(--lc-muted);
+}
+.lc-visual .lc-icon { font-size: 2.6rem; line-height: 1; }
+.lc-visual small { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.lc-visual img { max-width: 100%; border-radius: 8px; }
+
+/* ---------- Callouts ---------- */
+.lc-callout { border-left: 5px solid var(--lc-primary-2); background: #eef6f8; padding: 16px 20px; border-radius: 0 var(--lc-radius) var(--lc-radius) 0; margin: 0 0 18px; }
+.lc-callout.lc-tip { border-color: var(--lc-accent); background: #fff4ec; }
+.lc-callout.lc-warn { border-color: var(--lc-bad); background: var(--lc-bad-bg); }
+.lc-callout p:last-child { margin-bottom: 0; }
+.lc-quote { font-size: 1.25rem; font-style: italic; color: var(--lc-primary); border-left: 4px solid var(--lc-accent); padding-left: 18px; margin: 0 0 20px; }
+.lc-todo { color: #5c4a00; background: #fff8c5; border: 1px dashed #c9a400; padding: 2px 6px; border-radius: 4px; font-size: .9em; }
+
+/* ---------- Cards / grids ---------- */
+.lc-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0 0 18px; }
+.lc-card { background: var(--lc-bg); border: 1px solid var(--lc-line); border-radius: var(--lc-radius); padding: 18px; }
+.lc-card h3, .lc-card h4 { margin-bottom: .3em; }
+.lc-card p:last-child { margin-bottom: 0; }
+.lc-card .lc-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+
+/* Objectives list */
+.lc-course .lc-objectives { list-style: none; padding: 0; counter-reset: obj; }
+.lc-objectives li { counter-increment: obj; position: relative; padding: 12px 14px 12px 54px; background: var(--lc-bg); border-radius: 10px; margin-bottom: 10px; }
+.lc-objectives li::before {
+  content: counter(obj); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--lc-accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem;
+}
+
+/* SMART letters */
+.lc-smart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 0 0 20px; }
+.lc-smart a, .lc-smart div {
+  text-decoration: none; text-align: center; padding: 16px 6px; border-radius: var(--lc-radius);
+  background: var(--lc-primary); color: #fff; transition: transform .15s ease, background .15s ease;
+}
+.lc-smart a:hover { transform: translateY(-3px); background: var(--lc-accent); }
+.lc-smart b { display: block; font-size: 2.2rem; line-height: 1; }
+.lc-smart span { font-size: .85rem; }
+.lc-letter { float: left; font-size: 4rem; line-height: .9; font-weight: 800; color: var(--lc-accent); margin: 0 18px 4px 0; }
+
+/* ---------- Flip cards (CSS only; hover or keyboard focus) ---------- */
+.lc-flip { perspective: 900px; min-height: 170px; outline: none; }
+.lc-flip-inner { position: relative; width: 100%; height: 100%; min-height: 170px; transition: transform .5s ease; transform-style: preserve-3d; }
+.lc-flip:hover .lc-flip-inner, .lc-flip:focus .lc-flip-inner, .lc-flip:focus-within .lc-flip-inner { transform: rotateY(180deg); }
+.lc-flip-front, .lc-flip-back {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--lc-radius); padding: 18px; display: flex; flex-direction: column; justify-content: center;
+}
+.lc-flip-front { background: var(--lc-primary); color: #fff; text-align: center; }
+.lc-flip-front .lc-icon { font-size: 2.2rem; }
+.lc-flip-front small { opacity: .8; font-size: .78rem; margin-top: 6px; }
+.lc-flip-back { background: #fff; border: 2px solid var(--lc-primary-2); transform: rotateY(180deg); font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .lc-flip-inner { transition: none; } }
+
+/* ---------- Before / after comparison ---------- */
+.lc-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 18px; }
+.lc-compare > div { border-radius: var(--lc-radius); padding: 16px 18px; }
+.lc-compare .lc-bad { background: var(--lc-bad-bg); border: 1px solid #f5c2bd; }
+.lc-compare .lc-good { background: var(--lc-good-bg); border: 1px solid #b7e1c8; }
+.lc-compare h4 { margin: 0 0 6px; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.lc-compare .lc-bad h4 { color: var(--lc-bad); }
+.lc-compare .lc-good h4 { color: var(--lc-good); }
+.lc-compare p { margin: 0; font-weight: 600; }
+.lc-course .lc-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 10px 0 0; }
+.lc-tags li { margin: 0; font-size: .78rem; padding: 3px 10px; border-radius: 99px; background: #fff; border: 1px solid var(--lc-line); }
+
+/* ---------- Disclosure / reveal ---------- */
+.lc-course details { border: 1px solid var(--lc-line); border-radius: 10px; background: #fff; margin: 0 0 12px; }
+.lc-course summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--lc-primary); list-style: none; display: flex; gap: 10px; align-items: center; }
+.lc-course summary::-webkit-details-marker { display: none; }
+.lc-course summary::before { content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--lc-bg); font-weight: 700; flex: 0 0 auto; }
+.lc-course details[open] > summary::before { content: "\2212"; background: var(--lc-accent); color: #fff; }
+.lc-course details > div { padding: 0 18px 14px 50px; }
+.lc-course details.lc-script { background: #fbfbfd; }
+.lc-course details.lc-script summary { font-weight: 500; font-size: .9rem; color: var(--lc-muted); }
+.lc-course details.lc-script > div { font-style: italic; color: var(--lc-muted); }
+
+/* ---------- Tabs (CSS-only radio tabs) ---------- */
+.lc-tabs { display: flex; flex-wrap: wrap; margin: 0 0 18px; }
+.lc-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.lc-tabs > label {
+  order: 1; cursor: pointer; padding: 10px 18px; font-weight: 600; color: var(--lc-muted);
+  border-bottom: 3px solid var(--lc-line); flex: 1 1 auto; text-align: center;
+}
+.lc-tabs > .lc-tab-panel { order: 2; display: none; width: 100%; padding: 18px 4px 0; }
+.lc-tabs > input:checked + label { color: var(--lc-primary); border-bottom-color: var(--lc-accent); }
+.lc-tabs > input:checked + label + .lc-tab-panel { display: block; }
+.lc-tabs > input:focus-visible + label { outline: 3px solid var(--lc-accent); outline-offset: -3px; }
+
+/* ---------- Knowledge check (CSS-only radio quiz) ---------- */
+.lc-quiz { border: 2px solid var(--lc-primary-2); border-radius: var(--lc-radius); padding: 20px 22px; margin: 0 0 18px; background: #fff; }
+.lc-quiz legend { font-weight: 700; color: var(--lc-primary); padding: 0 8px; }
+.lc-quiz .lc-q { font-weight: 600; margin-bottom: 12px; }
+.lc-quiz > input { position: absolute; opacity: 0; pointer-events: none; }
+.lc-quiz > label {
+  display: block; cursor: pointer; padding: 10px 14px 10px 42px; margin-bottom: 8px; position: relative;
+  border: 1px solid var(--lc-line); border-radius: 10px; background: var(--lc-bg);
+}
+.lc-quiz > label::before {
+  content: ""; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--lc-muted); background: #fff;
+}
+.lc-quiz > label:hover { border-color: var(--lc-primary-2); }
+.lc-quiz > input:focus-visible + label { outline: 3px solid var(--lc-accent); }
+.lc-quiz > input:checked + label { border-color: var(--lc-primary); background: #eef6f8; }
+.lc-quiz > input:checked + label::before { border-color: var(--lc-primary); background: var(--lc-primary); box-shadow: inset 0 0 0 3px #fff; }
+.lc-quiz > input.ok:checked + label { border-color: var(--lc-good); background: var(--lc-good-bg); }
+.lc-quiz > input.no:checked + label { border-color: var(--lc-bad); background: var(--lc-bad-bg); }
+.lc-fb { display: none; padding: 12px 16px; border-radius: 10px; margin-top: 10px; }
+.lc-fb.ok { background: var(--lc-good-bg); color: var(--lc-good); }
+.lc-fb.no { background: var(--lc-bad-bg); color: var(--lc-bad); }
+.lc-quiz > input.ok:checked ~ .lc-fb.ok, .lc-quiz > input.no:checked ~ .lc-fb.no { display: block; }
+.lc-fb b { display: block; }
+
+/* ---------- Worksheet / reflection ---------- */
+.lc-worksheet { background: #fffdf7; border: 1px solid #f0e2c2; border-radius: var(--lc-radius); padding: 20px 22px; margin: 0 0 18px; }
+.lc-field { margin-bottom: 14px; }
+.lc-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.lc-field small { display: block; color: var(--lc-muted); margin-bottom: 6px; }
+.lc-field textarea, .lc-field input[type="text"] {
+  width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--lc-line); border-radius: 8px; background: #fff; resize: vertical;
+}
+.lc-course .lc-checklist { list-style: none; padding: 0; }
+.lc-checklist li { margin: 0 0 6px; }
+.lc-checklist label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.lc-checklist input { margin-top: 6px; accent-color: var(--lc-good); width: 18px; height: 18px; flex: 0 0 auto; }
+.lc-checklist input:checked + span { color: var(--lc-good); }
+
+/* ---------- Buttons ---------- */
+.lc-btn {
+  display: inline-block; background: var(--lc-accent); color: #fff !important; text-decoration: none; font-weight: 700;
+  padding: 12px 22px; border-radius: 99px; margin: 4px 8px 4px 0; border: 0;
+}
+.lc-btn:hover { filter: brightness(1.08); }
+.lc-btn.lc-secondary { background: var(--lc-primary); }
+
+/* ---------- Tables ---------- */
+.lc-table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: .95rem; }
+.lc-table th, .lc-table td { border: 1px solid var(--lc-line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.lc-table th { background: var(--lc-primary); color: #fff; }
+.lc-table tr:nth-child(even) td { background: var(--lc-bg); }
+
+/* ---------- Verb bank ---------- */
+.lc-course .lc-verbs { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.lc-verbs li { margin: 0; padding: 4px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--lc-line); font-size: .9rem; }
+.lc-verbs.lc-avoid li { background: var(--lc-bad-bg); border-color: #f5c2bd; text-decoration: line-through; color: var(--lc-bad); }
+
+/* ---------- Timeline / steps ---------- */
+.lc-course .lc-steps { list-style: none; padding: 0; counter-reset: step; }
+.lc-steps li { counter-increment: step; position: relative; padding: 0 0 18px 52px; margin: 0; }
+.lc-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--lc-primary-2); color: #fff; font-weight: 700; display: grid; place-items: center;
+}
+.lc-steps li::after { content: ""; position: absolute; left: 16px; top: 36px; bottom: 2px; width: 2px; background: var(--lc-line); }
+.lc-steps li:last-child::after { display: none; }
+
+/* ---------- Branching scenario (CSS :target) ---------- */
+.lc-branch { border: 2px solid var(--lc-primary); border-radius: var(--lc-radius); overflow: hidden; margin: 0 0 18px; }
+.lc-branch-step { display: none; padding: 20px 22px; background: #fff; }
+.lc-branch-step.lc-start { display: block; }
+.lc-branch-step:target { display: block; }
+.lc-branch:has(.lc-branch-step:target) .lc-branch-step.lc-start:not(:target) { display: none; }
+.lc-branch-bar { background: var(--lc-primary); color: #fff; padding: 10px 22px; font-weight: 600; }
+.lc-choices { display: grid; gap: 10px; margin-top: 12px; }
+.lc-choices a { display: block; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--lc-line); background: var(--lc-bg); text-decoration: none; color: var(--lc-ink); }
+.lc-choices a:hover { border-color: var(--lc-primary-2); background: #eef6f8; }
+.lc-outcome { padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-weight: 600; }
+.lc-outcome.ok { background: var(--lc-good-bg); color: var(--lc-good); }
+.lc-outcome.mid { background: #fff4ec; color: #a24a0c; }
+.lc-outcome.no { background: var(--lc-bad-bg); color: var(--lc-bad); }
+.lc-chat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.lc-chat p { max-width: 80%; padding: 10px 14px; border-radius: 14px; margin: 0; }
+.lc-chat .lc-them { background: var(--lc-bg); align-self: flex-start; border-bottom-left-radius: 4px; }
+.lc-chat .lc-you { background: var(--lc-primary-2); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+/* ---------- Embed slot (for video / Articulate / H5P) ---------- */
+.lc-embed { aspect-ratio: 16 / 9; border-radius: var(--lc-radius); background: #10242b; color: #cfe3e8; display: grid; place-items: center; text-align: center; padding: 20px; margin: 0 0 18px; }
+.lc-embed .lc-icon { font-size: 3rem; display: block; }
+.lc-embed iframe { width: 100%; height: 100%; border: 0; border-radius: var(--lc-radius); }
+
+/* ---------- Footer / progress ---------- */
+.lc-next { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--lc-line); font-size: .9rem; }
+.lc-next a { text-decoration: none; font-weight: 600; }
+.lc-footer { text-align: center; color: var(--lc-muted); font-size: .85rem; margin: 30px 20px 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .lc-course { font-size: 16px; }
+  .lc-hero { padding: 36px 22px 30px; }
+  .lc-hero h1 { font-size: 1.7rem; }
+  .lc-section { padding: 22px 18px; margin: 18px 10px; }
+  .lc-toc, .lc-module-banner { margin-left: 10px; margin-right: 10px; }
+  .lc-compare { grid-template-columns: 1fr; }
+  .lc-smart { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .lc-smart b { font-size: 1.6rem; }
+  .lc-smart span { font-size: .65rem; }
+}
+
+/* ---------- Print (handouts) ---------- */
+@media print {
+  .lc-course { background: #fff; font-size: 12pt; max-width: none; }
+  .lc-hero { background: none !important; color: #000; border-bottom: 3px solid #000; }
+  .lc-hero h1, .lc-hero .lc-eyebrow { color: #000; }
+  .lc-section { border: 0; page-break-inside: avoid; padding: 10px 0; margin: 10px 0; }
+  .lc-toc, .lc-quiz, .lc-embed, .lc-btn, .lc-next, .lc-visual, .lc-no-print { display: none !important; }
+  .lc-course details > div { display: block !important; }
+}
+
+</style>
+
+<header class="lc-hero" id="top">
+  <span class="lc-eyebrow">Faculty Development · Asynchronous course</span>
+  <h1>Mastering High-Quality PBL Delivery</h1>
+  <p>A training course that prepares medical education instructors to facilitate effective, engaging Problem-Based Learning (PBL) sessions.</p>
+  <ul class="lc-meta">
+    <li>📅 8 weeks · self-paced</li>
+    <li>🧩 5 core modules + optional resources</li>
+    <li>👥 Faculty, clinical educators &amp; TAs</li>
+  </ul>
+</header>
+
+<nav class="lc-toc" aria-label="Course contents">
+  <h2>Course Map</h2>
+  <ol>
+    <li><a href="#m1">Introduction to PBL in Medical Education <span class="lc-time">Wk 1</span></a></li>
+    <li><a href="#m2">Facilitation Techniques for Active Learning <span class="lc-time">Wk 2–3</span></a></li>
+    <li><a href="#m3">Group Dynamics &amp; Collaboration <span class="lc-time">Wk 4</span></a></li>
+    <li><a href="#m4">Communication Skills for Facilitators <span class="lc-time">Wk 5</span></a></li>
+    <li><a href="#m5">Assessment &amp; Constructive Feedback <span class="lc-time">Wk 6–7</span></a></li>
+    <li><a href="#m6">Practical Applications (Optional) <span class="lc-time">Any time</span></a></li>
+    <li><a href="#wrap">Conclusion &amp; Reflection <span class="lc-time">Wk 8</span></a></li>
+  </ol>
+</nav>
+
+<section class="lc-section" id="overview">
+  <h2>Course Overview</h2>
+  <p>Welcome to <strong>Mastering High-Quality PBL Delivery</strong>. This course gives medical education instructors the skills and knowledge to deliver effective, engaging PBL sessions that lead to strong learning outcomes for medical students.</p>
+  <h3>Learning Outcomes</h3>
+  <p>By the end of this course, you will be able to:</p>
+  <ol class="lc-objectives">
+    <li><strong>Explain</strong> the core principles of PBL and describe at least three benefits for medical learners.</li>
+    <li><strong>Apply</strong> facilitation techniques, such as open-ended and probing questions, that promote active learning and critical thinking in a simulated PBL tutorial.</li>
+    <li><strong>Select</strong> appropriate strategies to manage common group-dynamics challenges and foster collaboration in PBL sessions.</li>
+    <li><strong>Write</strong> clear, constructive written feedback that guides students through each stage of the PBL process.</li>
+    <li><strong>Assess</strong> sample student performance using a PBL rubric and provide actionable feedback.</li>
+  </ol>
+  <div class="lc-grid">
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🎥</span><h4>How you’ll learn</h4><p>Videos, interactive scenarios, discussion forums and hands-on practice.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🕒</span><h4>Pacing</h4><p>Designed for eight weeks, but you can work at your own pace within that timeframe.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🤝</span><h4>Community</h4><p>Peer feedback and reflection activities help deepen your understanding.</p></div>
+  </div>
+</section>
+
+<!-- =================================================================
+     MODULE I
+     ================================================================= -->
+<div class="lc-module-banner" id="m1"><span class="lc-kicker" style="color:#ffd3b5;">Module I · Week 1</span><h2>Introduction to Problem-Based Learning in Medical Education</h2><p>Outcome 1: Explain the core principles and benefits of PBL.</p></div>
+
+<section class="lc-section" id="m1-1">
+  <div class="lc-section-head"><span class="lc-num">1.1</span><h2>Principles of PBL</h2></div>
+  <p>Welcome to the course. Watch this animated video to understand the principles behind Problem-Based Learning in medical education.</p>
+  <div class="lc-embed"><div><span class="lc-icon" aria-hidden="true">▶️</span>Animated video: Principles of PBL<br><span class="lc-todo">Paste video embed code here</span></div></div>
+  <h3>Core principles at a glance</h3>
+  <div class="lc-grid">
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">🧩</span><strong>Problem first</strong><small>hover / focus</small></div><div class="lc-flip-back">Learning starts with an authentic clinical problem, not a lecture.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">🎓</span><strong>Student-centered</strong><small>hover / focus</small></div><div class="lc-flip-back">Students identify what they need to learn and take ownership of it.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">👥</span><strong>Small groups</strong><small>hover / focus</small></div><div class="lc-flip-back">Collaborative tutorial groups build reasoning, communication and teamwork.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">🧭</span><strong>Facilitator as guide</strong><small>hover / focus</small></div><div class="lc-flip-back">The tutor guides the process with questions rather than supplying answers.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">📚</span><strong>Self-directed study</strong><small>hover / focus</small></div><div class="lc-flip-back">Students research learning issues on their own, then share and apply them.</div></div></div>
+  </div>
+  <h3>A typical PBL cycle</h3>
+  <ol class="lc-steps">
+    <li><strong>Clarify</strong> unfamiliar terms in the case.</li>
+    <li><strong>Define</strong> the problem(s).</li>
+    <li><strong>Brainstorm</strong> possible explanations using prior knowledge.</li>
+    <li><strong>Organize</strong> ideas into hypotheses or a concept map.</li>
+    <li><strong>Formulate</strong> learning objectives / learning issues.</li>
+    <li><strong>Self-study</strong> between sessions.</li>
+    <li><strong>Report back</strong>, synthesize and apply new knowledge to the case.</li>
+  </ol>
+</section>
+
+<section class="lc-section" id="m1-2">
+  <div class="lc-section-head"><span class="lc-num">1.2</span><h2>Real-World Application</h2></div>
+  <p>Now let’s look at how PBL works in practice. Review the clinical case below, then share your approach in the discussion forum.</p>
+  <div class="lc-callout">
+    <p><strong>Clinical case trigger</strong> <span class="lc-todo">Replace with your multimedia scenario</span></p>
+    <p>A 58-year-old man presents to the emergency department with two hours of crushing chest pain radiating to his left arm. He is diaphoretic and anxious. His history includes type 2 diabetes and smoking.</p>
+  </div>
+  <div class="lc-worksheet">
+    <p><strong>Discussion prompt:</strong> As the facilitator, how would you open this case with your PBL group?</p>
+    <ul>
+      <li>What would you say first?</li>
+      <li>Which questions would you ask to activate students’ prior knowledge?</li>
+      <li>What learning issues do you expect students to generate?</li>
+    </ul>
+  </div>
+  <!-- TODO: Link to LMS discussion forum -->
+  <a class="lc-btn" href="#">💬 Go to the Module I discussion forum</a>
+
+  <fieldset class="lc-quiz" style="margin-top:18px;">
+    <legend>Module I check</legend>
+    <p class="lc-q">In PBL, what is the facilitator’s primary role?</p>
+    <input type="radio" name="pbl-q1" id="pbl-q1a" class="no"><label for="pbl-q1a">Deliver a mini-lecture on the case content</label>
+    <input type="radio" name="pbl-q1" id="pbl-q1b" class="ok"><label for="pbl-q1b">Guide the group’s reasoning process through questioning</label>
+    <input type="radio" name="pbl-q1" id="pbl-q1c" class="no"><label for="pbl-q1c">Provide the correct diagnosis once students have guessed</label>
+    <div class="lc-fb ok"><b>Correct!</b> Facilitators guide the process. Students build the knowledge.</div>
+    <div class="lc-fb no"><b>Not quite.</b> PBL is student-centered. The facilitator’s job is to guide reasoning, not supply the content.</div>
+  </fieldset>
+</section>
+
+<!-- =================================================================
+     MODULE II
+     ================================================================= -->
+<div class="lc-module-banner" id="m2"><span class="lc-kicker" style="color:#ffd3b5;">Module II · Weeks 2–3</span><h2>Facilitation Techniques for Active Learning</h2><p>Outcome 2: Apply facilitation techniques that promote active learning and critical thinking.</p></div>
+
+<section class="lc-section" id="m2-1">
+  <div class="lc-section-head"><span class="lc-num">2.1</span><h2>Effective Facilitation Strategies</h2></div>
+  <p>Effective facilitation is the key to active learning. Review these strategies, then try them in the interactive classroom module.</p>
+  <div class="lc-grid">
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">❓</span><h4>Ask open-ended questions</h4><p>“What might explain…?” rather than “Is it X?”</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">⏸️</span><h4>Use wait time</h4><p>Pause 5–10 seconds after a question. Silence invites thinking.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🔁</span><h4>Redirect</h4><p>Send questions back to the group: “What do others think?”</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🔬</span><h4>Probe reasoning</h4><p>“What evidence supports that?” “How would you test it?”</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🌱</span><h4>Create psychological safety</h4><p>Normalize uncertainty and treat errors as learning opportunities.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🧭</span><h4>Summarize &amp; refocus</h4><p>Periodically recap progress and link it back to the case goals.</p></div>
+  </div>
+  <div class="lc-embed"><div><span class="lc-icon" aria-hidden="true">🏫</span>Interactive module: Simulated classroom decisions<br><span class="lc-todo">Embed Articulate / H5P activity here</span></div></div>
+</section>
+
+<section class="lc-section" id="m2-2">
+  <div class="lc-section-head"><span class="lc-num">2.2</span><h2>Promoting Critical Thinking: Branching Scenario</h2></div>
+  <p>Critical thinking is crucial. Work through this scenario and guide a PBL discussion, choosing responses that promote critical thinking.</p>
+
+  <div class="lc-branch">
+    <div class="lc-branch-bar">🩺 Scenario: Chest pain case, first session</div>
+
+    <div class="lc-branch-step lc-start" id="br-start">
+      <div class="lc-chat">
+        <p class="lc-them"><strong>Student A:</strong> “It’s obviously a heart attack. Can we just move on to the learning objectives?”</p>
+      </div>
+      <p><strong>What do you say?</strong></p>
+      <div class="lc-choices">
+        <a href="#br-1a">A. “Yes, that’s right, it’s an MI. Let’s list the objectives.”</a>
+        <a href="#br-1b">B. “What findings in the case support that? What else could cause this picture?”</a>
+        <a href="#br-1c">C. Say nothing and let the group continue.</a>
+      </div>
+    </div>
+
+    <div class="lc-branch-step" id="br-1a">
+      <div class="lc-outcome no">✗ Missed opportunity</div>
+      <p>Confirming the answer ends the reasoning process. Students skip the differential diagnosis and miss key learning issues such as aortic dissection, PE and pericarditis.</p>
+      <div class="lc-choices"><a href="#br-start">↺ Try again</a></div>
+    </div>
+
+    <div class="lc-branch-step" id="br-1c">
+      <div class="lc-outcome mid">◐ Partly effective</div>
+      <p>Silence can encourage peers to respond, but here the group follows Student A’s lead and starts listing objectives too early. A well-placed question would have helped.</p>
+      <div class="lc-choices"><a href="#br-start">↺ Try again</a></div>
+    </div>
+
+    <div class="lc-branch-step" id="br-1b">
+      <div class="lc-outcome ok">✓ Great move, and the discussion opens up</div>
+      <div class="lc-chat">
+        <p class="lc-them"><strong>Student B:</strong> “Well… the diabetes and smoking are risk factors. But I guess it could be a dissection?”</p>
+        <p class="lc-them"><strong>Student C:</strong> (quiet, hasn’t spoken yet)</p>
+      </div>
+      <p><strong>What next?</strong></p>
+      <div class="lc-choices">
+        <a href="#br-2a">A. “Good. Student C, what would help us tell MI from dissection?”</a>
+        <a href="#br-2b">B. “Dissection is rare. Focus on MI.”</a>
+      </div>
+    </div>
+
+    <div class="lc-branch-step" id="br-2a">
+      <div class="lc-outcome ok">✓ Excellent facilitation!</div>
+      <p>You praised the reasoning, invited a quiet student in, and prompted comparison of the hypotheses, which is critical thinking in action. The group goes on to generate learning issues on ECG findings, cardiac biomarkers and imaging for dissection.</p>
+      <div class="lc-callout lc-tip"><p><strong>Takeaway:</strong> Probe, redirect and include. Hold back the answer so students do the thinking.</p></div>
+      <div class="lc-choices"><a href="#br-start">↺ Restart scenario</a></div>
+    </div>
+
+    <div class="lc-branch-step" id="br-2b">
+      <div class="lc-outcome no">✗ Shuts down reasoning</div>
+      <p>Dismissing a reasonable hypothesis discourages students from offering ideas, and it reinforces the habit of jumping to the most likely diagnosis.</p>
+      <div class="lc-choices"><a href="#br-1b">← Go back one step</a><a href="#br-start">↺ Restart scenario</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     MODULE III
+     ================================================================= -->
+<div class="lc-module-banner" id="m3"><span class="lc-kicker" style="color:#ffd3b5;">Module III · Week 4</span><h2>Group Dynamics and Collaboration in PBL</h2><p>Outcome 3: Select strategies to manage group dynamics and foster collaboration.</p></div>
+
+<section class="lc-section" id="m3-1">
+  <div class="lc-section-head"><span class="lc-num">3.1</span><h2>Understanding Group Roles</h2></div>
+  <p>Every role in a PBL session matters. Explore each role to understand its responsibilities and how it supports effective group dynamics.</p>
+  <div class="lc-tabs">
+    <input type="radio" name="pbl-roles" id="pbl-r1" checked><label for="pbl-r1">🧭 Facilitator</label>
+    <div class="lc-tab-panel">
+      <h3>Facilitator</h3>
+      <ul>
+        <li>Guides the process, not the content</li>
+        <li>Asks questions that deepen reasoning</li>
+        <li>Monitors group dynamics and participation</li>
+        <li>Makes sure learning objectives are appropriate and complete</li>
+      </ul>
+    </div>
+    <input type="radio" name="pbl-roles" id="pbl-r2"><label for="pbl-r2">📝 Recorder</label>
+    <div class="lc-tab-panel">
+      <h3>Recorder (Scribe)</h3>
+      <ul>
+        <li>Captures facts, hypotheses and learning issues on the board or a shared document</li>
+        <li>Organizes ideas so the group can see connections</li>
+        <li>Shares the final list of learning objectives with the group</li>
+      </ul>
+    </div>
+    <input type="radio" name="pbl-roles" id="pbl-r3"><label for="pbl-r3">⏱ Timekeeper</label>
+    <div class="lc-tab-panel">
+      <h3>Timekeeper</h3>
+      <ul>
+        <li>Tracks time for each phase of the PBL cycle</li>
+        <li>Gives the group time checks (“10 minutes left for hypotheses”)</li>
+        <li>Helps the group finish with clear learning objectives</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lc-callout lc-tip"><p><strong>Tip:</strong> Rotate student roles each session so everyone builds leadership, organization and communication skills.</p></div>
+</section>
+
+<section class="lc-section" id="m3-2">
+  <div class="lc-section-head"><span class="lc-num">3.2</span><h2>Fostering Collaborative Learning</h2></div>
+  <p>Group dynamics shape how well a PBL group learns. Work with your peers in the virtual escape room, solving challenges related to group dynamics.</p>
+  <div class="lc-embed"><div><span class="lc-icon" aria-hidden="true">🔐</span>Virtual escape room: Group dynamics challenges<br><span class="lc-todo">Embed escape room (Genially, H5P, Articulate…) here</span></div></div>
+  <h3>Warm-up: What would you do?</h3>
+  <p>Consider each common challenge, decide on your approach, then reveal suggested strategies.</p>
+  <details><summary>🔊 One student dominates the discussion</summary><div>
+    <ul><li>Acknowledge their contribution, then redirect: “Let’s hear from someone who hasn’t spoken yet.”</li><li>Use structured turn-taking or a round-robin.</li><li>Give the student a role, such as recorder, that channels their energy.</li><li>If it continues, give private feedback after the session.</li></ul>
+  </div></details>
+  <details><summary>🤐 A student rarely participates</summary><div>
+    <ul><li>Invite specifically and kindly: “What do you think about…?”</li><li>Assign a learning issue they will report on next session.</li><li>Check in privately. There may be language, confidence or personal barriers.</li></ul>
+  </div></details>
+  <details><summary>⚡ Conflict between group members</summary><div>
+    <ul><li>Refocus on ideas, not people: “Let’s look at the evidence for each view.”</li><li>Revisit the ground rules the group agreed to.</li><li>Debrief group process at the end of the session.</li></ul>
+  </div></details>
+  <details><summary>🧭 The group goes off-track or skips steps</summary><div>
+    <ul><li>Ask the timekeeper for a time check.</li><li>Summarize where the group is and ask, “What do we still need to address?”</li><li>Point back to the case trigger.</li></ul>
+  </div></details>
+</section>
+
+<!-- =================================================================
+     MODULE IV
+     ================================================================= -->
+<div class="lc-module-banner" id="m4"><span class="lc-kicker" style="color:#ffd3b5;">Module IV · Week 5</span><h2>Communication Skills for PBL Facilitators</h2><p>Outcome 4: Write clear, constructive written feedback that guides students.</p></div>
+
+<section class="lc-section" id="m4-1">
+  <div class="lc-section-head"><span class="lc-num">4.1</span><h2>Written Communication Strategies</h2></div>
+  <p>Clear, precise communication is essential, especially in writing, where students can’t ask a quick follow-up question. Use this practice to sharpen your written feedback.</p>
+  <h3>Characteristics of effective written feedback</h3>
+  <div class="lc-grid">
+    <div class="lc-card"><h4>Specific</h4><p>Point to the exact behavior or section of work.</p></div>
+    <div class="lc-card"><h4>Timely</h4><p>Deliver it while the session is fresh, ideally within 48 hours.</p></div>
+    <div class="lc-card"><h4>Balanced</h4><p>Name strengths and areas to improve.</p></div>
+    <div class="lc-card"><h4>Actionable</h4><p>Say what to do next, not just what went wrong.</p></div>
+  </div>
+
+  <h3>Practice: Rewrite the feedback</h3>
+  <div class="lc-compare">
+    <div class="lc-bad"><h4>✗ Original feedback</h4><p>“Good job, but you need to participate more and do better research.”</p></div>
+    <div class="lc-good">
+      <h4>✓ Your rewrite</h4>
+      <div class="lc-field" style="margin:0;"><label for="pbl-fb1" style="font-weight:400;font-size:.9rem;">Make it specific, balanced and actionable:</label><textarea id="pbl-fb1" rows="4"></textarea></div>
+    </div>
+  </div>
+  <details><summary>Reveal a model response</summary><div>
+    <p>“Your summary of the ECG findings was accurate and helped the group rule out pericarditis, which was great work. In the next session, try to offer at least one hypothesis during brainstorming, even if you’re unsure. For your learning issue on cardiac biomarkers, include a primary source or a current guideline so the group can judge the evidence.”</p>
+    <ul class="lc-tags"><li>Specific strength</li><li>Concrete next step</li><li>Clear expectation for research</li></ul>
+  </div></details>
+  <div class="lc-embed"><div><span class="lc-icon" aria-hidden="true">✍️</span>Interactive module: Written feedback practice<br><span class="lc-todo">Embed activity here (optional)</span></div></div>
+</section>
+
+<section class="lc-section" id="m4-2">
+  <div class="lc-section-head"><span class="lc-num">4.2</span><h2>Supporting Students Throughout PBL: Chat Simulation</h2></div>
+  <p>Communication is more than feedback. It is also about guiding students. A student messages you between sessions. Choose how to respond.</p>
+
+  <div class="lc-branch">
+    <div class="lc-branch-bar">💬 Message from: Jordan (M1 student)</div>
+
+    <div class="lc-branch-step lc-start" id="ch-start">
+      <div class="lc-chat">
+        <p class="lc-them">“Hi, I’m stuck on my learning issue about troponin. There’s so much information and I don’t know what’s important. Can you just tell me what to present?”</p>
+      </div>
+      <div class="lc-choices">
+        <a href="#ch-a">A. Send a summary of the key points so Jordan can present them.</a>
+        <a href="#ch-b">B. “Let’s narrow it down. Which question from our case is your learning issue trying to answer?”</a>
+        <a href="#ch-c">C. “Everyone finds it hard. Just do your best.”</a>
+      </div>
+    </div>
+
+    <div class="lc-branch-step" id="ch-a">
+      <div class="lc-outcome no">✗ Undermines self-directed learning</div>
+      <p>Jordan gets the content but misses the chance to practice finding and prioritizing information, a core PBL skill.</p>
+      <div class="lc-choices"><a href="#ch-start">↺ Try again</a></div>
+    </div>
+
+    <div class="lc-branch-step" id="ch-c">
+      <div class="lc-outcome mid">◐ Supportive, but not helpful</div>
+      <p>The empathy is good, but Jordan still has no strategy for moving forward.</p>
+      <div class="lc-choices"><a href="#ch-start">↺ Try again</a></div>
+    </div>
+
+    <div class="lc-branch-step" id="ch-b">
+      <div class="lc-chat">
+        <p class="lc-you">“Let’s narrow it down. Which question from our case is your learning issue trying to answer?”</p>
+        <p class="lc-them">“I guess… how we’d confirm he’s having an MI and not something else?”</p>
+      </div>
+      <div class="lc-choices">
+        <a href="#ch-b1">A. “Exactly. So what would the group need to know about troponin to answer that? Try listing 3 questions, and I’d suggest starting with a current guideline.”</a>
+        <a href="#ch-b2">B. “Right. Troponin rises within hours of MI. That’s all you need.”</a>
+      </div>
+    </div>
+
+    <div class="lc-branch-step" id="ch-b1">
+      <div class="lc-outcome ok">✓ Excellent guidance!</div>
+      <div class="lc-chat"><p class="lc-them">“That helps a lot. I’ll focus on timing, sensitivity, and what else can raise troponin. Thanks!”</p></div>
+      <p>You connected the learning issue to the case, gave Jordan a strategy, and pointed to a credible source, all without giving the answer.</p>
+      <div class="lc-choices"><a href="#ch-start">↺ Restart simulation</a></div>
+    </div>
+
+    <div class="lc-branch-step" id="ch-b2">
+      <div class="lc-outcome mid">◐ Started well, finished too early</div>
+      <p>Your first question was a good one, but giving the answer ended Jordan’s inquiry. Keep guiding with questions.</p>
+      <div class="lc-choices"><a href="#ch-b">← Go back one step</a><a href="#ch-start">↺ Restart</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     MODULE V
+     ================================================================= -->
+<div class="lc-module-banner" id="m5"><span class="lc-kicker" style="color:#ffd3b5;">Module V · Weeks 6–7</span><h2>Assessing Student Performance &amp; Providing Constructive Feedback</h2><p>Outcome 5: Assess student performance using a PBL rubric and provide actionable feedback.</p></div>
+
+<section class="lc-section" id="m5-1">
+  <div class="lc-section-head"><span class="lc-num">5.1</span><h2>Assessment Methods in PBL</h2></div>
+  <p>Assessment is integral to PBL. Compare formative and summative assessment methods and learn when to use each.</p>
+  <table class="lc-table">
+    <thead><tr><th></th><th>Formative</th><th>Summative</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Purpose</strong></td><td>Support learning and improvement</td><td>Evaluate achievement at an endpoint</td></tr>
+      <tr><td><strong>Timing</strong></td><td>Ongoing, during and after sessions</td><td>End of a case, block or course</td></tr>
+      <tr><td><strong>Stakes</strong></td><td>Low / ungraded</td><td>Higher / graded</td></tr>
+      <tr><td><strong>PBL examples</strong></td><td>End-of-session feedback, self- and peer-assessment, facilitator check-ins</td><td>Tutorial performance rubric, triple-jump exercise, case-based written exam</td></tr>
+    </tbody>
+  </table>
+  <div class="lc-embed"><div><span class="lc-icon" aria-hidden="true">⚖️</span>Interactive module: Formative vs. summative<br><span class="lc-todo">Embed activity here (optional)</span></div></div>
+  <fieldset class="lc-quiz">
+    <legend>Module V check</legend>
+    <p class="lc-q">At the end of each tutorial, students rate their own and each other’s contributions and discuss ways to improve. This is an example of:</p>
+    <input type="radio" name="pbl-q5" id="pbl-q5a" class="ok"><label for="pbl-q5a">Formative assessment</label>
+    <input type="radio" name="pbl-q5" id="pbl-q5b" class="no"><label for="pbl-q5b">Summative assessment</label>
+    <div class="lc-fb ok"><b>Correct!</b> It is ongoing, low-stakes and aimed at improvement.</div>
+    <div class="lc-fb no"><b>Not quite.</b> Nothing is being graded at an endpoint. The goal is improvement, which makes it formative.</div>
+  </fieldset>
+</section>
+
+<section class="lc-section" id="m5-2">
+  <div class="lc-section-head"><span class="lc-num">5.2</span><h2>Constructive Feedback Techniques</h2></div>
+  <p>Feedback is a gift. Review the sample rubric below, then go to the peer review activity to assess and give feedback on sample rubrics.</p>
+  <h3>Sample PBL tutorial performance rubric</h3>
+  <table class="lc-table">
+    <thead><tr><th>Criterion</th><th>Developing (1)</th><th>Competent (2)</th><th>Exemplary (3)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Preparation</strong></td><td>Learning issue incomplete or unsourced</td><td>Learning issue addressed with credible sources</td><td>Thorough, well-sourced, and applied to the case</td></tr>
+      <tr><td><strong>Clinical reasoning</strong></td><td>Jumps to conclusions</td><td>Generates and supports hypotheses</td><td>Critically compares hypotheses using evidence</td></tr>
+      <tr><td><strong>Participation</strong></td><td>Rarely contributes</td><td>Contributes regularly</td><td>Contributes and draws others in</td></tr>
+      <tr><td><strong>Communication</strong></td><td>Unclear or disorganized</td><td>Clear and organized</td><td>Clear, concise and adapted to the audience</td></tr>
+      <tr><td><strong>Professionalism</strong></td><td>Late or unprepared</td><td>Punctual and respectful</td><td>Models respect, gives and accepts feedback</td></tr>
+    </tbody>
+  </table>
+  <div class="lc-callout lc-tip"><p><strong>Feedback technique: Ask, Tell, Ask.</strong> <em>Ask</em> the student how they think it went. <em>Tell</em> them one or two specific observations. <em>Ask</em> what they will do differently next time.</p></div>
+  <!-- TODO: Link to LMS peer review / discussion activity -->
+  <a class="lc-btn" href="#">🔄 Open the peer review activity</a>
+</section>
+
+<!-- =================================================================
+     MODULE VI (OPTIONAL)
+     ================================================================= -->
+<div class="lc-module-banner" id="m6" style="background:var(--lc-primary-2);"><span class="lc-kicker" style="color:#ffe7d6;">Module VI · Optional</span><h2>Practical Applications &amp; Additional Resources</h2><p>Explore these optional resources based on your interests and needs.</p></div>
+
+<section class="lc-section" id="m6-1">
+  <div class="lc-grid">
+    <div class="lc-card">
+      <span class="lc-icon" aria-hidden="true">📄</span>
+      <h3>Guidelines for Clinical Scenario Creation</h3>
+      <p>This step-by-step tutorial shows how to create clinical scenarios with Microsoft Office 365 tools.</p>
+      <p><strong>Activity:</strong> Create a clinical scenario using the interactive tool in the LMS.</p>
+      <a class="lc-btn lc-secondary" href="#">Start tutorial</a>
+    </div>
+    <div class="lc-card">
+      <span class="lc-icon" aria-hidden="true">💻</span>
+      <h3>Enhancing Engagement in Blackboard</h3>
+      <p>Take a guided tour of LMS features that support collaboration in a self-paced, asynchronous environment.</p>
+      <p><strong>Activity:</strong> Navigate and interact with features directly in the LMS.</p>
+      <a class="lc-btn lc-secondary" href="#">Take the tour</a>
+    </div>
+    <div class="lc-card">
+      <span class="lc-icon" aria-hidden="true">🎨</span>
+      <h3>Creating Interactive Content with Articulate 360 or SoftChalk</h3>
+      <p>Explore and practice using Articulate 360 or SoftChalk to create engaging multimedia content.</p>
+      <p><strong>Activity:</strong> Create a simple interactive multimedia presentation in the LMS.</p>
+      <a class="lc-btn lc-secondary" href="#">Join the workshop</a>
+    </div>
+  </div>
+  <p style="font-size:.85rem;color:var(--lc-muted);"><span class="lc-todo">Course builder: link each button to its tutorial, tour or workshop.</span></p>
+</section>
+
+<!-- =================================================================
+     CONCLUSION
+     ================================================================= -->
+<div class="lc-module-banner" id="wrap"><span class="lc-kicker" style="color:#ffd3b5;">Week 8</span><h2>Conclusion &amp; Reflection</h2></div>
+
+<section class="lc-section" id="wrap-1">
+  <div class="lc-section-head"><span class="lc-num">✓</span><h2>Recap of Key Learnings</h2></div>
+  <p>Let’s recap what we’ve learned: the principles of PBL, effective facilitation, group dynamics, communication skills and assessment strategies.</p>
+  <div class="lc-grid">
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🧩</span><h4>Principles</h4><p>Problem-first, student-centered, self-directed.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">❓</span><h4>Facilitation</h4><p>Probe, redirect, wait, and don’t give the answer.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">👥</span><h4>Group dynamics</h4><p>Clear roles, ground rules, inclusive participation.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">✍️</span><h4>Communication</h4><p>Specific, timely, balanced, actionable.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">⚖️</span><h4>Assessment</h4><p>Formative to grow, summative to evaluate.</p></div>
+  </div>
+</section>
+
+<section class="lc-section" id="wrap-2">
+  <div class="lc-section-head"><span class="lc-num">✎</span><h2>Final Self-Reflection</h2></div>
+  <p>Take a moment to reflect on how you’ll integrate these strategies into your teaching. Draft your responses here, then submit them through the reflection form.</p>
+  <div class="lc-worksheet">
+    <p style="color:var(--lc-muted);font-size:.9rem;"><strong>Note:</strong> text typed on this page is not saved. Copy your responses into the submission form.</p>
+    <div class="lc-field"><label for="pbl-r-1">1. Which facilitation strategy will you try in your next PBL session?</label><textarea id="pbl-r-1" rows="3"></textarea></div>
+    <div class="lc-field"><label for="pbl-r-2">2. Which area of your facilitation do you most want to improve? Why?</label><textarea id="pbl-r-2" rows="3"></textarea></div>
+    <div class="lc-field"><label for="pbl-r-3">3. How will you change the way you give written feedback?</label><textarea id="pbl-r-3" rows="3"></textarea></div>
+    <div class="lc-field"><label for="pbl-r-4">4. My commitment: “By [date], I will…”</label><textarea id="pbl-r-4" rows="2"></textarea></div>
+  </div>
+  <!-- TODO: Link to LMS assignment / survey for reflection submission -->
+  <a class="lc-btn" href="#">📤 Submit your reflection &amp; commitment</a>
+  <a class="lc-btn lc-secondary" href="#top">↑ Back to top</a>
+</section>
+
+<p class="lc-footer">Mastering High-Quality PBL Delivery · Faculty Development Series</p>
+</div>
+</body>
+</html>

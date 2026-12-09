@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crafting Specific &amp; Measurable Learning Outcomes: Medical Edition</title>
+</head>
+<body style="margin:0;background:#f5f7fa;">
+<div class="lc-course">
+<style>
+/* ==========================================================
+   LMS Course Stylesheet (shared by all three courses)
+   Every rule is scoped under .lc-course so it will not clash
+   with your LMS theme. Change the brand colours here.
+   ========================================================== */
+.lc-course {
+  --lc-primary: #0f4c5c;      /* deep teal: headers, links */
+  --lc-primary-2: #1b7a8c;    /* lighter teal */
+  --lc-accent: #e36414;       /* orange: highlights, CTAs */
+  --lc-ink: #1f2933;
+  --lc-muted: #52606d;
+  --lc-bg: #f5f7fa;
+  --lc-card: #ffffff;
+  --lc-line: #d9e2ec;
+  --lc-good: #1e7d4f;
+  --lc-good-bg: #e6f4ec;
+  --lc-bad: #b42318;
+  --lc-bad-bg: #fdecea;
+  --lc-radius: 12px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--lc-ink);
+  background: var(--lc-bg);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 0 48px;
+}
+.lc-course *, .lc-course *::before, .lc-course *::after { box-sizing: border-box; }
+.lc-course h1, .lc-course h2, .lc-course h3, .lc-course h4 { line-height: 1.25; color: var(--lc-primary); margin: 0 0 .5em; }
+.lc-course h2 { font-size: 1.6rem; }
+.lc-course h3 { font-size: 1.2rem; }
+.lc-course p { margin: 0 0 1em; }
+.lc-course a { color: var(--lc-primary-2); }
+.lc-course a:focus-visible, .lc-course summary:focus-visible, .lc-course label:focus-within {
+  outline: 3px solid var(--lc-accent); outline-offset: 2px;
+}
+.lc-course ul, .lc-course ol { padding-left: 1.3em; margin: 0 0 1em; }
+.lc-course li { margin-bottom: .35em; }
+
+/* ---------- Hero / title ---------- */
+.lc-hero {
+  position: relative;
+  color: #fff;
+  padding: 56px 40px 44px;
+  border-radius: 0 0 var(--lc-radius) var(--lc-radius);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,.14) 0 120px, transparent 121px),
+    radial-gradient(circle at 95% 90%, rgba(255,255,255,.08) 0 180px, transparent 181px),
+    linear-gradient(135deg, var(--lc-primary) 0%, var(--lc-primary-2) 100%);
+  overflow: hidden;
+}
+.lc-hero h1 { color: #fff; font-size: 2.2rem; max-width: 720px; }
+.lc-hero p { max-width: 680px; font-size: 1.1rem; opacity: .95; }
+.lc-eyebrow {
+  display: inline-block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  background: rgba(255,255,255,.18); padding: 4px 12px; border-radius: 99px; margin-bottom: 14px;
+}
+.lc-course .lc-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+.lc-meta li { background: rgba(0,0,0,.18); padding: 6px 14px; border-radius: 99px; font-size: .9rem; margin: 0; }
+
+/* ---------- Table of contents ---------- */
+.lc-toc { background: var(--lc-card); border: 1px solid var(--lc-line); border-radius: var(--lc-radius); padding: 22px 28px; margin: 28px 20px; }
+.lc-toc ol { counter-reset: toc; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 24px; }
+.lc-toc li { counter-increment: toc; margin: 0; }
+.lc-toc a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--lc-ink); padding: 6px 8px; border-radius: 8px; }
+.lc-toc a::before { content: counter(toc, decimal-leading-zero); font-weight: 700; color: var(--lc-accent); font-size: .85rem; }
+.lc-toc a:hover { background: var(--lc-bg); }
+.lc-toc .lc-time { margin-left: auto; color: var(--lc-muted); font-size: .8rem; white-space: nowrap; }
+
+/* ---------- Sections (lessons / slides) ---------- */
+.lc-section { background: var(--lc-card); border: 1px solid var(--lc-line); border-radius: var(--lc-radius); padding: 32px 36px; margin: 24px 20px; }
+.lc-section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.lc-num {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700;
+  background: var(--lc-primary); color: #fff;
+}
+.lc-section-head h2 { margin: 0; }
+.lc-kicker { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--lc-accent); font-weight: 700; }
+.lc-module-banner { background: var(--lc-primary); color: #fff; border-radius: var(--lc-radius); padding: 20px 28px; margin: 40px 20px 0; }
+.lc-module-banner h2 { color: #fff; margin: 0; }
+.lc-module-banner p { margin: 6px 0 0; opacity: .9; }
+
+/* ---------- Visual placeholder (swap for real images) ---------- */
+.lc-visual {
+  display: flex; align-items: center; gap: 18px;
+  border: 2px dashed var(--lc-line); border-radius: var(--lc-radius);
+  background: linear-gradient(135deg, #fff 0%, var(--lc-bg) 100%);
+  padding: 18px 22px; margin: 0 0 20px; color: var(--lc-muted);
+}
+.lc-visual .lc-icon { font-size: 2.6rem; line-height: 1; }
+.lc-visual small { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.lc-visual img { max-width: 100%; border-radius: 8px; }
+
+/* ---------- Callouts ---------- */
+.lc-callout { border-left: 5px solid var(--lc-primary-2); background: #eef6f8; padding: 16px 20px; border-radius: 0 var(--lc-radius) var(--lc-radius) 0; margin: 0 0 18px; }
+.lc-callout.lc-tip { border-color: var(--lc-accent); background: #fff4ec; }
+.lc-callout.lc-warn { border-color: var(--lc-bad); background: var(--lc-bad-bg); }
+.lc-callout p:last-child { margin-bottom: 0; }
+.lc-quote { font-size: 1.25rem; font-style: italic; color: var(--lc-primary); border-left: 4px solid var(--lc-accent); padding-left: 18px; margin: 0 0 20px; }
+.lc-todo { color: #5c4a00; background: #fff8c5; border: 1px dashed #c9a400; padding: 2px 6px; border-radius: 4px; font-size: .9em; }
+
+/* ---------- Cards / grids ---------- */
+.lc-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0 0 18px; }
+.lc-card { background: var(--lc-bg); border: 1px solid var(--lc-line); border-radius: var(--lc-radius); padding: 18px; }
+.lc-card h3, .lc-card h4 { margin-bottom: .3em; }
+.lc-card p:last-child { margin-bottom: 0; }
+.lc-card .lc-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+
+/* Objectives list */
+.lc-course .lc-objectives { list-style: none; padding: 0; counter-reset: obj; }
+.lc-objectives li { counter-increment: obj; position: relative; padding: 12px 14px 12px 54px; background: var(--lc-bg); border-radius: 10px; margin-bottom: 10px; }
+.lc-objectives li::before {
+  content: counter(obj); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--lc-accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem;
+}
+
+/* SMART letters */
+.lc-smart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 0 0 20px; }
+.lc-smart a, .lc-smart div {
+  text-decoration: none; text-align: center; padding: 16px 6px; border-radius: var(--lc-radius);
+  background: var(--lc-primary); color: #fff; transition: transform .15s ease, background .15s ease;
+}
+.lc-smart a:hover { transform: translateY(-3px); background: var(--lc-accent); }
+.lc-smart b { display: block; font-size: 2.2rem; line-height: 1; }
+.lc-smart span { font-size: .85rem; }
+.lc-letter { float: left; font-size: 4rem; line-height: .9; font-weight: 800; color: var(--lc-accent); margin: 0 18px 4px 0; }
+
+/* ---------- Flip cards (CSS only; hover or keyboard focus) ---------- */
+.lc-flip { perspective: 900px; min-height: 170px; outline: none; }
+.lc-flip-inner { position: relative; width: 100%; height: 100%; min-height: 170px; transition: transform .5s ease; transform-style: preserve-3d; }
+.lc-flip:hover .lc-flip-inner, .lc-flip:focus .lc-flip-inner, .lc-flip:focus-within .lc-flip-inner { transform: rotateY(180deg); }
+.lc-flip-front, .lc-flip-back {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--lc-radius); padding: 18px; display: flex; flex-direction: column; justify-content: center;
+}
+.lc-flip-front { background: var(--lc-primary); color: #fff; text-align: center; }
+.lc-flip-front .lc-icon { font-size: 2.2rem; }
+.lc-flip-front small { opacity: .8; font-size: .78rem; margin-top: 6px; }
+.lc-flip-back { background: #fff; border: 2px solid var(--lc-primary-2); transform: rotateY(180deg); font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .lc-flip-inner { transition: none; } }
+
+/* ---------- Before / after comparison ---------- */
+.lc-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 18px; }
+.lc-compare > div { border-radius: var(--lc-radius); padding: 16px 18px; }
+.lc-compare .lc-bad { background: var(--lc-bad-bg); border: 1px solid #f5c2bd; }
+.lc-compare .lc-good { background: var(--lc-good-bg); border: 1px solid #b7e1c8; }
+.lc-compare h4 { margin: 0 0 6px; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.lc-compare .lc-bad h4 { color: var(--lc-bad); }
+.lc-compare .lc-good h4 { color: var(--lc-good); }
+.lc-compare p { margin: 0; font-weight: 600; }
+.lc-course .lc-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 10px 0 0; }
+.lc-tags li { margin: 0; font-size: .78rem; padding: 3px 10px; border-radius: 99px; background: #fff; border: 1px solid var(--lc-line); }
+
+/* ---------- Disclosure / reveal ---------- */
+.lc-course details { border: 1px solid var(--lc-line); border-radius: 10px; background: #fff; margin: 0 0 12px; }
+.lc-course summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--lc-primary); list-style: none; display: flex; gap: 10px; align-items: center; }
+.lc-course summary::-webkit-details-marker { display: none; }
+.lc-course summary::before { content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--lc-bg); font-weight: 700; flex: 0 0 auto; }
+.lc-course details[open] > summary::before { content: "\2212"; background: var(--lc-accent); color: #fff; }
+.lc-course details > div { padding: 0 18px 14px 50px; }
+.lc-course details.lc-script { background: #fbfbfd; }
+.lc-course details.lc-script summary { font-weight: 500; font-size: .9rem; color: var(--lc-muted); }
+.lc-course details.lc-script > div { font-style: italic; color: var(--lc-muted); }
+
+/* ---------- Tabs (CSS-only radio tabs) ---------- */
+.lc-tabs { display: flex; flex-wrap: wrap; margin: 0 0 18px; }
+.lc-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.lc-tabs > label {
+  order: 1; cursor: pointer; padding: 10px 18px; font-weight: 600; color: var(--lc-muted);
+  border-bottom: 3px solid var(--lc-line); flex: 1 1 auto; text-align: center;
+}
+.lc-tabs > .lc-tab-panel { order: 2; display: none; width: 100%; padding: 18px 4px 0; }
+.lc-tabs > input:checked + label { color: var(--lc-primary); border-bottom-color: var(--lc-accent); }
+.lc-tabs > input:checked + label + .lc-tab-panel { display: block; }
+.lc-tabs > input:focus-visible + label { outline: 3px solid var(--lc-accent); outline-offset: -3px; }
+
+/* ---------- Knowledge check (CSS-only radio quiz) ---------- */
+.lc-quiz { border: 2px solid var(--lc-primary-2); border-radius: var(--lc-radius); padding: 20px 22px; margin: 0 0 18px; background: #fff; }
+.lc-quiz legend { font-weight: 700; color: var(--lc-primary); padding: 0 8px; }
+.lc-quiz .lc-q { font-weight: 600; margin-bottom: 12px; }
+.lc-quiz > input { position: absolute; opacity: 0; pointer-events: none; }
+.lc-quiz > label {
+  display: block; cursor: pointer; padding: 10px 14px 10px 42px; margin-bottom: 8px; position: relative;
+  border: 1px solid var(--lc-line); border-radius: 10px; background: var(--lc-bg);
+}
+.lc-quiz > label::before {
+  content: ""; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--lc-muted); background: #fff;
+}
+.lc-quiz > label:hover { border-color: var(--lc-primary-2); }
+.lc-quiz > input:focus-visible + label { outline: 3px solid var(--lc-accent); }
+.lc-quiz > input:checked + label { border-color: var(--lc-primary); background: #eef6f8; }
+.lc-quiz > input:checked + label::before { border-color: var(--lc-primary); background: var(--lc-primary); box-shadow: inset 0 0 0 3px #fff; }
+.lc-quiz > input.ok:checked + label { border-color: var(--lc-good); background: var(--lc-good-bg); }
+.lc-quiz > input.no:checked + label { border-color: var(--lc-bad); background: var(--lc-bad-bg); }
+.lc-fb { display: none; padding: 12px 16px; border-radius: 10px; margin-top: 10px; }
+.lc-fb.ok { background: var(--lc-good-bg); color: var(--lc-good); }
+.lc-fb.no { background: var(--lc-bad-bg); color: var(--lc-bad); }
+.lc-quiz > input.ok:checked ~ .lc-fb.ok, .lc-quiz > input.no:checked ~ .lc-fb.no { display: block; }
+.lc-fb b { display: block; }
+
+/* ---------- Worksheet / reflection ---------- */
+.lc-worksheet { background: #fffdf7; border: 1px solid #f0e2c2; border-radius: var(--lc-radius); padding: 20px 22px; margin: 0 0 18px; }
+.lc-field { margin-bottom: 14px; }
+.lc-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.lc-field small { display: block; color: var(--lc-muted); margin-bottom: 6px; }
+.lc-field textarea, .lc-field input[type="text"] {
+  width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--lc-line); border-radius: 8px; background: #fff; resize: vertical;
+}
+.lc-course .lc-checklist { list-style: none; padding: 0; }
+.lc-checklist li { margin: 0 0 6px; }
+.lc-checklist label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.lc-checklist input { margin-top: 6px; accent-color: var(--lc-good); width: 18px; height: 18px; flex: 0 0 auto; }
+.lc-checklist input:checked + span { color: var(--lc-good); }
+
+/* ---------- Buttons ---------- */
+.lc-btn {
+  display: inline-block; background: var(--lc-accent); color: #fff !important; text-decoration: none; font-weight: 700;
+  padding: 12px 22px; border-radius: 99px; margin: 4px 8px 4px 0; border: 0;
+}
+.lc-btn:hover { filter: brightness(1.08); }
+.lc-btn.lc-secondary { background: var(--lc-primary); }
+
+/* ---------- Tables ---------- */
+.lc-table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: .95rem; }
+.lc-table th, .lc-table td { border: 1px solid var(--lc-line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.lc-table th { background: var(--lc-primary); color: #fff; }
+.lc-table tr:nth-child(even) td { background: var(--lc-bg); }
+
+/* ---------- Verb bank ---------- */
+.lc-course .lc-verbs { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.lc-verbs li { margin: 0; padding: 4px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--lc-line); font-size: .9rem; }
+.lc-verbs.lc-avoid li { background: var(--lc-bad-bg); border-color: #f5c2bd; text-decoration: line-through; color: var(--lc-bad); }
+
+/* ---------- Timeline / steps ---------- */
+.lc-course .lc-steps { list-style: none; padding: 0; counter-reset: step; }
+.lc-steps li { counter-increment: step; position: relative; padding: 0 0 18px 52px; margin: 0; }
+.lc-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--lc-primary-2); color: #fff; font-weight: 700; display: grid; place-items: center;
+}
+.lc-steps li::after { content: ""; position: absolute; left: 16px; top: 36px; bottom: 2px; width: 2px; background: var(--lc-line); }
+.lc-steps li:last-child::after { display: none; }
+
+/* ---------- Branching scenario (CSS :target) ---------- */
+.lc-branch { border: 2px solid var(--lc-primary); border-radius: var(--lc-radius); overflow: hidden; margin: 0 0 18px; }
+.lc-branch-step { display: none; padding: 20px 22px; background: #fff; }
+.lc-branch-step.lc-start { display: block; }
+.lc-branch-step:target { display: block; }
+.lc-branch:has(.lc-branch-step:target) .lc-branch-step.lc-start:not(:target) { display: none; }
+.lc-branch-bar { background: var(--lc-primary); color: #fff; padding: 10px 22px; font-weight: 600; }
+.lc-choices { display: grid; gap: 10px; margin-top: 12px; }
+.lc-choices a { display: block; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--lc-line); background: var(--lc-bg); text-decoration: none; color: var(--lc-ink); }
+.lc-choices a:hover { border-color: var(--lc-primary-2); background: #eef6f8; }
+.lc-outcome { padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-weight: 600; }
+.lc-outcome.ok { background: var(--lc-good-bg); color: var(--lc-good); }
+.lc-outcome.mid { background: #fff4ec; color: #a24a0c; }
+.lc-outcome.no { background: var(--lc-bad-bg); color: var(--lc-bad); }
+.lc-chat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.lc-chat p { max-width: 80%; padding: 10px 14px; border-radius: 14px; margin: 0; }
+.lc-chat .lc-them { background: var(--lc-bg); align-self: flex-start; border-bottom-left-radius: 4px; }
+.lc-chat .lc-you { background: var(--lc-primary-2); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+/* ---------- Embed slot (for video / Articulate / H5P) ---------- */
+.lc-embed { aspect-ratio: 16 / 9; border-radius: var(--lc-radius); background: #10242b; color: #cfe3e8; display: grid; place-items: center; text-align: center; padding: 20px; margin: 0 0 18px; }
+.lc-embed .lc-icon { font-size: 3rem; display: block; }
+.lc-embed iframe { width: 100%; height: 100%; border: 0; border-radius: var(--lc-radius); }
+
+/* ---------- Footer / progress ---------- */
+.lc-next { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--lc-line); font-size: .9rem; }
+.lc-next a { text-decoration: none; font-weight: 600; }
+.lc-footer { text-align: center; color: var(--lc-muted); font-size: .85rem; margin: 30px 20px 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .lc-course { font-size: 16px; }
+  .lc-hero { padding: 36px 22px 30px; }
+  .lc-hero h1 { font-size: 1.7rem; }
+  .lc-section { padding: 22px 18px; margin: 18px 10px; }
+  .lc-toc, .lc-module-banner { margin-left: 10px; margin-right: 10px; }
+  .lc-compare { grid-template-columns: 1fr; }
+  .lc-smart { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .lc-smart b { font-size: 1.6rem; }
+  .lc-smart span { font-size: .65rem; }
+}
+
+/* ---------- Print (handouts) ---------- */
+@media print {
+  .lc-course { background: #fff; font-size: 12pt; max-width: none; }
+  .lc-hero { background: none !important; color: #000; border-bottom: 3px solid #000; }
+  .lc-hero h1, .lc-hero .lc-eyebrow { color: #000; }
+  .lc-section { border: 0; page-break-inside: avoid; padding: 10px 0; margin: 10px 0; }
+  .lc-toc, .lc-quiz, .lc-embed, .lc-btn, .lc-next, .lc-visual, .lc-no-print { display: none !important; }
+  .lc-course details > div { display: block !important; }
+}
+
+</style>
+
+<!-- ============ SLIDE 1: TITLE ============ -->
+<header class="lc-hero" id="top">
+  <span class="lc-eyebrow">Faculty Development · Self-paced module</span>
+  <h1>Crafting Specific &amp; Measurable Learning Outcomes: Medical Edition</h1>
+  <p>Welcome! In this module we cover how to write learning outcomes that are specific and measurable, with examples from medical education.</p>
+  <ul class="lc-meta">
+    <li>⏱ About 30 minutes</li>
+    <li>🎯 5 lessons + practice</li>
+    <li>📝 Submit 1 draft outcome</li>
+  </ul>
+</header>
+
+<!-- ============ SLIDE 2: AGENDA ============ -->
+<nav class="lc-toc" aria-label="Module contents">
+  <h2>Agenda</h2>
+  <ol>
+    <li><a href="#importance">Importance of Learning Outcomes <span class="lc-time">3 min</span></a></li>
+    <li><a href="#characteristics">Characteristics of Effective Outcomes <span class="lc-time">3 min</span></a></li>
+    <li><a href="#smart">The S.M.A.R.T. Approach <span class="lc-time">10 min</span></a></li>
+    <li><a href="#examples">Medical Field Examples <span class="lc-time">7 min</span></a></li>
+    <li><a href="#practice">Practice Session <span class="lc-time">7 min</span></a></li>
+    <li><a href="#review">Review, Q&amp;A &amp; Closing <span class="lc-time">2 min</span></a></li>
+  </ol>
+</nav>
+
+<section class="lc-section" aria-labelledby="obj-h">
+  <h2 id="obj-h">By the end of this module, you will be able to:</h2>
+  <ol class="lc-objectives">
+    <li><strong>Explain</strong> why clear learning outcomes matter to both learners and educators.</li>
+    <li><strong>Identify</strong> the five S.M.A.R.T. characteristics in a written learning outcome.</li>
+    <li><strong>Revise</strong> a vague learning outcome into one that is specific, measurable and time-bound.</li>
+    <li><strong>Draft</strong> one S.M.A.R.T. learning outcome for a topic you teach and submit it for feedback.</li>
+  </ol>
+</section>
+
+<!-- ============ SLIDE 3: IMPORTANCE ============ -->
+<section class="lc-section" id="importance">
+  <div class="lc-section-head"><span class="lc-num">1</span><div><span class="lc-kicker">Why it matters</span><h2>Importance of Learning Outcomes</h2></div></div>
+  <div class="lc-visual"><span class="lc-icon" aria-hidden="true">🗺️</span><div><small>Image</small>A roadmap with destinations marked. <span class="lc-todo">Replace with image</span></div></div>
+  <p class="lc-quote">“Learning outcomes guide learners and educators alike. Think of them as our educational GPS.”</p>
+  <p>Learning outcomes set the direction for educators and students. When everyone knows the destination, it is easier to build the knowledge and skills needed to get there.</p>
+  <div class="lc-grid">
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🧑‍🎓</span><h3>For learners</h3><p>They know what success looks like and can focus their study time.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🧑‍🏫</span><h3>For educators</h3><p>They guide which content, activities and assessments to choose.</p></div>
+    <div class="lc-card"><span class="lc-icon" aria-hidden="true">🏥</span><h3>For the program</h3><p>They support curriculum mapping, accreditation and patient-safety competencies.</p></div>
+  </div>
+  <div class="lc-next"><a href="#top">↑ Top</a><a href="#characteristics">Next: Characteristics →</a></div>
+</section>
+
+<!-- ============ SLIDE 4: CHARACTERISTICS ============ -->
+<section class="lc-section" id="characteristics">
+  <div class="lc-section-head"><span class="lc-num">2</span><div><span class="lc-kicker">What good looks like</span><h2>Characteristics of Effective Learning Outcomes</h2></div></div>
+  <div class="lc-visual"><span class="lc-icon" aria-hidden="true">📋</span><div><small>Image</small>Checklist on a clipboard. <span class="lc-todo">Replace with image</span></div></div>
+  <p>To be effective, a learning outcome needs certain qualities. Let’s look at them. An effective learning outcome is:</p>
+  <ul class="lc-checklist">
+    <li><label><input type="checkbox"><span><strong>Specific</strong>: clear and unambiguous</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Measurable</strong>: can be observed or assessed</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Achievable</strong>: realistic for the time and resources available</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Relevant</strong>: aligned with course and program goals</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Time-bound</strong>: has a clear deadline or point of achievement</span></label></li>
+  </ul>
+  <p>Together these five qualities spell <strong>S.M.A.R.T.</strong></p>
+  <div class="lc-next"><a href="#importance">← Previous</a><a href="#smart">Next: The S.M.A.R.T. Approach →</a></div>
+</section>
+
+<!-- ============ SLIDE 5: SMART OVERVIEW ============ -->
+<section class="lc-section" id="smart">
+  <div class="lc-section-head"><span class="lc-num">3</span><div><span class="lc-kicker">The framework</span><h2>Crafting the Outcome: The S.M.A.R.T. Approach</h2></div></div>
+  <div class="lc-visual"><span class="lc-icon" aria-hidden="true">⚙️</span><div><small>Image</small>S.M.A.R.T. acronym shown as gears turning together. <span class="lc-todo">Replace with image</span></div></div>
+  <p class="lc-quote">“Using the S.M.A.R.T. approach ensures your learning outcomes are clear, actionable, and measurable.”</p>
+  <p>The S.M.A.R.T. approach helps make sure an outcome has every quality it needs. Each letter stands for one element, and together they give you a framework for writing strong learning outcomes. Select a letter to jump to it.</p>
+  <nav class="lc-smart" aria-label="S.M.A.R.T. elements">
+    <a href="#s-specific"><b>S</b><span>Specific</span></a>
+    <a href="#s-measurable"><b>M</b><span>Measurable</span></a>
+    <a href="#s-achievable"><b>A</b><span>Achievable</span></a>
+    <a href="#s-relevant"><b>R</b><span>Relevant</span></a>
+    <a href="#s-time"><b>T</b><span>Time-bound</span></a>
+  </nav>
+
+  <div class="lc-callout lc-tip">
+    <p><strong>Anatomy of a S.M.A.R.T. outcome</strong></p>
+    <p><em>[When]</em> By the end of this module, <em>[who]</em> learners will <em>[action verb]</em> <strong>demonstrate</strong> <em>[what]</em> the five key steps of the XYZ technique <em>[conditions / criteria]</em> on a simulation model.</p>
+  </div>
+
+  <!-- SLIDE 6: SPECIFIC -->
+  <article class="lc-card" id="s-specific" style="margin-bottom:16px;">
+    <span class="lc-letter" aria-hidden="true">S</span>
+    <h3>Specific</h3>
+    <p class="lc-visual" style="border:0;padding:0;background:none;margin-bottom:8px;"><span class="lc-icon" aria-hidden="true" style="font-size:1.4rem;">🔍</span> <span>Be clear and unambiguous about what the student should learn. Avoid generalities.</span></p>
+    <p>Why does this matter? In medicine, ambiguity can lead to misunderstandings or misconceptions. When we are clear about what students should learn, we leave less room for error and confusion. A well-defined outcome gives the educator and the learner the same expectation. If we don’t clearly state the destination, how will students know where they’re headed?</p>
+  </article>
+
+  <!-- SLIDE 7: MEASURABLE -->
+  <article class="lc-card" id="s-measurable" style="margin-bottom:16px;">
+    <span class="lc-letter" aria-hidden="true">M</span>
+    <h3>Measurable</h3>
+    <p class="lc-visual" style="border:0;padding:0;background:none;margin-bottom:8px;"><span class="lc-icon" aria-hidden="true" style="font-size:1.4rem;">📏</span> <span>Ensure that the outcome can be assessed or observed. How will you know if the student has achieved it?</span></p>
+    <p>Measurable criteria define success and give us a benchmark for assessing performance. This is critical in medicine. A surgeon doesn’t just “know” a procedure. They need to demonstrate proficiency. If an outcome isn’t measurable, it is left to personal interpretation, which makes consistent, high-quality learning and practice hard to ensure.</p>
+    <details>
+      <summary>Verb bank: words to use and words to avoid</summary>
+      <div>
+        <p><strong>Use observable action verbs</strong> (examples organized by Bloom’s Taxonomy level):</p>
+        <ul class="lc-verbs" style="margin-bottom:12px;">
+          <li>List</li><li>Define</li><li>Identify</li><li>Describe</li><li>Explain</li><li>Calculate</li><li>Demonstrate</li><li>Perform</li><li>Differentiate</li><li>Interpret</li><li>Prioritize</li><li>Justify</li><li>Design</li><li>Construct</li>
+        </ul>
+        <p><strong>Avoid verbs you can’t observe:</strong></p>
+        <ul class="lc-verbs lc-avoid">
+          <li>Understand</li><li>Know</li><li>Learn about</li><li>Appreciate</li><li>Be aware of</li><li>Be familiar with</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- SLIDE 8: ACHIEVABLE -->
+  <article class="lc-card" id="s-achievable" style="margin-bottom:16px;">
+    <span class="lc-letter" aria-hidden="true">A</span>
+    <h3>Achievable</h3>
+    <p class="lc-visual" style="border:0;padding:0;background:none;margin-bottom:8px;"><span class="lc-icon" aria-hidden="true" style="font-size:1.4rem;">⛰️</span> <span>Set realistic expectations for learners. The outcome should be within reach given the instructional time and resources.</span></p>
+    <p>This is about setting students up for success. We should challenge learners without overwhelming them. People are more motivated when they believe they can succeed. In medicine, where the stakes are high, students need to build confidence on realistic, attainable goals. That way they can take on more complex challenges with confidence.</p>
+  </article>
+
+  <!-- SLIDE 9: RELEVANT -->
+  <article class="lc-card" id="s-relevant" style="margin-bottom:16px;">
+    <span class="lc-letter" aria-hidden="true">R</span>
+    <h3>Relevant</h3>
+    <p class="lc-visual" style="border:0;padding:0;background:none;margin-bottom:8px;"><span class="lc-icon" aria-hidden="true" style="font-size:1.4rem;">🧭</span> <span>The outcome should matter to the course and the wider field of study. Does it align with overall course objectives?</span></p>
+    <p>Medicine is vast, and not everything there is to learn belongs in a given course or specialization. Relevant outcomes make sure the time and effort of educators and learners produce knowledge and skills they can use. In short, students acquire knowledge they will use in real medical practice, not knowledge for its own sake.</p>
+  </article>
+
+  <!-- SLIDE 10: TIME-BOUND -->
+  <article class="lc-card" id="s-time" style="margin-bottom:16px;">
+    <span class="lc-letter" aria-hidden="true">T</span>
+    <h3>Time-bound</h3>
+    <p class="lc-visual" style="border:0;padding:0;background:none;margin-bottom:8px;"><span class="lc-icon" aria-hidden="true" style="font-size:1.4rem;">⏱️</span> <span>Define when learners should achieve the outcome, particularly if it’s a sequential skill in the medical field.</span></p>
+    <p>Medicine keeps changing as new discoveries, techniques and insights appear. A timeframe keeps learning timely and in line with current standards in the field. A clear timeline also creates focus. Lifelong learning is a core value in medicine, but there are benchmarks learners must reach along the way to show competency and move forward in their careers.</p>
+  </article>
+
+  <fieldset class="lc-quiz">
+    <legend>Knowledge check</legend>
+    <p class="lc-q">Which learning outcome is the most <em>measurable</em>?</p>
+    <input type="radio" name="lo-q1" id="lo-q1a" class="no"><label for="lo-q1a">Students will understand the cranial nerves.</label>
+    <input type="radio" name="lo-q1" id="lo-q1b" class="ok"><label for="lo-q1b">Students will list the 12 cranial nerves and describe the primary function of each.</label>
+    <input type="radio" name="lo-q1" id="lo-q1c" class="no"><label for="lo-q1c">Students will appreciate the complexity of the nervous system.</label>
+    <div class="lc-fb ok"><b>Correct!</b> “List” and “describe” are observable actions you can assess, and “12” and “each” set a clear standard.</div>
+    <div class="lc-fb no"><b>Not quite.</b> “Understand” and “appreciate” can’t be directly observed. Look for an action verb you could assess.</div>
+  </fieldset>
+
+  <div class="lc-next"><a href="#characteristics">← Previous</a><a href="#examples">Next: Medical Field Examples →</a></div>
+</section>
+
+<!-- ============ SLIDES 11–13: EXAMPLES ============ -->
+<section class="lc-section" id="examples">
+  <div class="lc-section-head"><span class="lc-num">4</span><div><span class="lc-kicker">See it in action</span><h2>Medical Field Examples</h2></div></div>
+  <p>Here are some real-world examples. For each one, try rewriting the vague outcome yourself first, then reveal the improved version.</p>
+
+  <!-- Example 1 -->
+  <h3>Example 1: Teaching a surgical technique</h3>
+  <div class="lc-compare">
+    <div class="lc-bad"><h4>✗ Vague outcome</h4><p>“Understand the principles of the surgical technique.”</p></div>
+    <div class="lc-good">
+      <h4>✓ Improved outcome</h4>
+      <details><summary>Reveal improved outcome</summary><div style="padding-left:16px;">
+        <p>“By the end of this module, demonstrate the five key steps of the XYZ surgical technique on a simulation model.”</p>
+        <ul class="lc-tags"><li>S: five key steps of XYZ</li><li>M: demonstrate</li><li>A: simulation model</li><li>T: end of module</li></ul>
+      </div></details>
+    </div>
+  </div>
+
+  <!-- Example 2 -->
+  <h3>Example 2: Diagnosing diseases</h3>
+  <div class="lc-compare">
+    <div class="lc-bad"><h4>✗ Vague outcome</h4><p>“Know common diseases in cardiology.”</p></div>
+    <div class="lc-good">
+      <h4>✓ Improved outcome</h4>
+      <details><summary>Reveal improved outcome</summary><div style="padding-left:16px;">
+        <p>“Identify and differentiate between the top 10 cardiovascular diseases using patient case studies by the end of the semester.”</p>
+        <ul class="lc-tags"><li>S: top 10 CV diseases</li><li>M: identify &amp; differentiate</li><li>R: patient case studies</li><li>T: end of semester</li></ul>
+      </div></details>
+    </div>
+  </div>
+
+  <!-- Example 3 -->
+  <h3>Example 3: Administering medication</h3>
+  <div class="lc-compare">
+    <div class="lc-bad"><h4>✗ Vague outcome</h4><p>“Learn about drug dosages.”</p></div>
+    <div class="lc-good">
+      <h4>✓ Improved outcome</h4>
+      <details><summary>Reveal improved outcome</summary><div style="padding-left:16px;">
+        <p>“Accurately calculate and administer medication dosages for three common conditions within a 5-minute timeframe during lab sessions.”</p>
+        <ul class="lc-tags"><li>S: three common conditions</li><li>M: accurately calculate</li><li>A: lab sessions</li><li>T: within 5 minutes</li></ul>
+      </div></details>
+    </div>
+  </div>
+
+  <fieldset class="lc-quiz">
+    <legend>Knowledge check</legend>
+    <p class="lc-q">“Students will learn about sepsis.” Which S.M.A.R.T. elements are missing?</p>
+    <input type="radio" name="lo-q2" id="lo-q2a" class="no"><label for="lo-q2a">Only Time-bound</label>
+    <input type="radio" name="lo-q2" id="lo-q2b" class="no"><label for="lo-q2b">Only Measurable</label>
+    <input type="radio" name="lo-q2" id="lo-q2c" class="ok"><label for="lo-q2c">Specific, Measurable and Time-bound</label>
+    <div class="lc-fb ok"><b>Correct!</b> A stronger version: “By the end of the clerkship orientation, apply the institutional sepsis screening criteria to correctly identify sepsis in 4 of 5 simulated patient cases.”</div>
+    <div class="lc-fb no"><b>Look again.</b> “Learn about sepsis” has no defined scope, no observable action, and no timeframe.</div>
+  </fieldset>
+
+  <div class="lc-next"><a href="#smart">← Previous</a><a href="#practice">Next: Practice Session →</a></div>
+</section>
+
+<!-- ============ SLIDE 14: PRACTICE ============ -->
+<section class="lc-section" id="practice">
+  <div class="lc-section-head"><span class="lc-num">5</span><div><span class="lc-kicker">Your turn</span><h2>Practice Session</h2></div></div>
+  <div class="lc-visual"><span class="lc-icon" aria-hidden="true">✏️</span><div><small>Image</small>Pencil and paper, or a person thinking. <span class="lc-todo">Replace with image</span></div></div>
+  <p>Now let’s put theory into practice. Think of a topic you teach or will be teaching. Take a couple of minutes to draft a S.M.A.R.T. learning outcome. Then submit it, and the team will give you feedback.</p>
+
+  <div class="lc-worksheet">
+    <h3>S.M.A.R.T. Outcome Builder</h3>
+    <p style="color:var(--lc-muted);font-size:.9rem;">Use these boxes to think through each part. <strong>Note:</strong> text typed here is not saved. Copy your final outcome into the submission link below.</p>
+    <div class="lc-field"><label for="lo-w1">1. When? (Time-bound)</label><small>e.g., “By the end of this module…”, “By week 6…”</small><input type="text" id="lo-w1"></div>
+    <div class="lc-field"><label for="lo-w2">2. Action verb (Measurable)</label><small>Choose an observable verb: identify, demonstrate, calculate, differentiate…</small><input type="text" id="lo-w2"></div>
+    <div class="lc-field"><label for="lo-w3">3. What exactly? (Specific)</label><small>Name the skill, concept or procedure and its scope.</small><input type="text" id="lo-w3"></div>
+    <div class="lc-field"><label for="lo-w4">4. Under what conditions / to what standard? (Achievable)</label><small>e.g., “on a simulation model”, “using patient case studies”, “with 90% accuracy”</small><input type="text" id="lo-w4"></div>
+    <div class="lc-field"><label for="lo-w5">5. Full learning outcome</label><small>Put it all together in one sentence.</small><textarea id="lo-w5" rows="3"></textarea></div>
+    <p><strong>Self-check before you submit:</strong></p>
+    <ul class="lc-checklist">
+      <li><label><input type="checkbox"><span>Specific: someone else would read it the same way I do</span></label></li>
+      <li><label><input type="checkbox"><span>Measurable: I could write an assessment item for it</span></label></li>
+      <li><label><input type="checkbox"><span>Achievable: realistic for my learners’ level and the time available</span></label></li>
+      <li><label><input type="checkbox"><span>Relevant: it maps to a course or program objective</span></label></li>
+      <li><label><input type="checkbox"><span>Time-bound: it states when it should be achieved</span></label></li>
+    </ul>
+  </div>
+
+  <!-- TODO: Point this link at an LMS Assignment, Discussion Board, or Survey so participants can submit their outcome. -->
+  <a class="lc-btn" href="#">📤 Submit your learning outcome for feedback</a>
+  <p style="font-size:.85rem;color:var(--lc-muted);margin-top:8px;"><span class="lc-todo">Course builder: link this button to an LMS Assignment or Discussion Board.</span></p>
+
+  <div class="lc-next"><a href="#examples">← Previous</a><a href="#review">Next: Review &amp; Q&amp;A →</a></div>
+</section>
+
+<!-- ============ SLIDE 15: REVIEW & Q&A ============ -->
+<section class="lc-section" id="review">
+  <div class="lc-section-head"><span class="lc-num">6</span><div><span class="lc-kicker">Wrap-up</span><h2>Review and Q&amp;A</h2></div></div>
+  <div class="lc-smart" aria-hidden="true">
+    <div><b>S</b><span>Specific</span></div><div><b>M</b><span>Measurable</span></div><div><b>A</b><span>Achievable</span></div><div><b>R</b><span>Relevant</span></div><div><b>T</b><span>Time-bound</span></div>
+  </div>
+  <p class="lc-quote">“Remember, effective learning outcomes guide the journey of learning. Ensure they’re S.M.A.R.T. for success in the medical field!”</p>
+  <p>Our aim is for every learning outcome to give learners a clear, actionable path. Hover over or tab to each card for a quick recap.</p>
+  <div class="lc-grid">
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">🔍</span><strong>Specific</strong><small>hover / focus</small></div><div class="lc-flip-back">Name exactly what learners will do. No room for guessing.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">📏</span><strong>Measurable</strong><small>hover / focus</small></div><div class="lc-flip-back">Use an observable verb. Could you assess it?</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">⛰️</span><strong>Achievable</strong><small>hover / focus</small></div><div class="lc-flip-back">Challenging but realistic for the time and resources.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">🧭</span><strong>Relevant</strong><small>hover / focus</small></div><div class="lc-flip-back">Aligned to course objectives and real-world practice.</div></div></div>
+    <div class="lc-flip" tabindex="0"><div class="lc-flip-inner"><div class="lc-flip-front"><span class="lc-icon">⏱️</span><strong>Time-bound</strong><small>hover / focus</small></div><div class="lc-flip-back">State when: end of module, semester or session.</div></div></div>
+  </div>
+  <h3>Have a question?</h3>
+  <p>If you have any questions, submit them using the link below and the team will follow up.</p>
+  <!-- TODO: Point this link at an LMS Discussion Board, Survey, or Q&A form. -->
+  <a class="lc-btn lc-secondary" href="#">💬 Submit a question</a>
+</section>
+
+<!-- ============ SLIDE 16: CLOSING ============ -->
+<section class="lc-section" id="closing" style="text-align:center;">
+  <div class="lc-visual" style="justify-content:center;"><span class="lc-icon" aria-hidden="true">🤝</span><div><small>Image</small>Group of medical professionals collaborating. <span class="lc-todo">Replace with image</span></div></div>
+  <h2>Thank You!</h2>
+  <p class="lc-quote" style="border:0;padding:0;">“Crafting measurable and specific learning outcomes is the foundation of effective teaching. Thank you for your commitment to education in the health sciences!”</p>
+  <p>Thank you for your dedication to developing our future medical professionals. Precise, measurable learning outcomes are the foundation of effective teaching and learning. Have a great day, and best of luck in your teaching!</p>
+  <a class="lc-btn lc-secondary" href="#top">↑ Back to top</a>
+</section>
+
+<p class="lc-footer">Writing Specific &amp; Measurable Learning Outcomes · Faculty Development Series</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "lms-course-templates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HTML/CSS page templates for online courses in an LMS",
+  "scripts": {
+    "build:inline": "node build/inline.js"
+  },
+  "devDependencies": {
+    "cheerio": "^1.0.0",
+    "juice": "^11.0.0"
+  }
+}
